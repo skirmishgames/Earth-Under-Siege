@@ -19,7 +19,8 @@ function bind(el,obj,save){
 function exportFile(bundle,name){EUS.download(EUS.slug(name)+'.eus.json',JSON.stringify(bundle,null,1));}
 
 /* ---------- printable book ---------- */
-EUS.renderBook=function(el,campaign,missions){
+EUS.renderBook=function(el,campaign,missions,opts={}){
+  const spoil=(title,body)=>!body?'':opts.spoilers?`<details class="rule spoiler"><summary>${title}</summary><div class="body">${body}</div></details>`:body;
   const num=new Map(missions.map(m=>[m.id,full(m)]));
   const block=(t,v)=>v?`<h2>${t}</h2>${EUS.md(v)}`:'';
   let html='';
@@ -35,8 +36,8 @@ EUS.renderBook=function(el,campaign,missions){
     ${tiles.length?`<p class="muted">Tiles: ${esc(tiles.join(', '))}</p>`:''}
     ${info?`<div class="infobox">${info}</div>`:''}
     ${m.specialRules.length?'<h2>Special rules</h2><ul>'+m.specialRules.map(r=>`<li><b>${esc(r.name)}:</b> ${EUS.inline(r.text).replace(/\n/g,'<br>')}</li>`).join('')+'</ul>':''}
-    ${m.hidden.map(h=>`<div class="card"><h3>${esc(h.title||'Do not read until told')}</h3>${EUS.md(h.text)}</div>`).join('')}
-    ${block('Debriefing',m.debriefing)}${block('Rewards',m.rewards)}${block('Consequences',m.consequences)}${block('Next mission',next)}
+    ${m.hidden.map(h=>opts.spoilers?spoil(esc(h.title||'Do not read until told'),EUS.md(h.text)):`<div class="card"><h3>${esc(h.title||'Do not read until told')}</h3>${EUS.md(h.text)}</div>`).join('')}
+    ${spoil('Debriefing and results',block('Debriefing',m.debriefing)+block('Rewards',m.rewards)+block('Consequences',m.consequences)+block('Next mission',next))}
     </section>`;
   }
   el.innerHTML=html;
@@ -48,7 +49,7 @@ function home(el){
   const camps=S.all('campaigns'),miss=S.all('missions');
   el.innerHTML=`<h1>Mission and campaign maker</h1>
   <div class="toolbar"><button class="primary" id="nm">New mission</button><button class="primary" id="nc">New campaign</button><button id="imp">Import file</button><input type="file" id="file" accept=".json,application/json" hidden></div>
-  <p class="muted">Saved in this browser only. Export anything you want to keep.</p>
+  <p class="muted">Saved in this browser only. Export anything you want to keep. New here? Read the <a href="#guide">designer's guide</a>.</p>
   <h2>Campaigns</h2><div class="list">${camps.map(c=>`<a class="item" href="#maker/c/${c.id}"><span><b>${esc(c.title||'Untitled campaign')}</b><span class="muted">${c.missions.length} ${c.missions.length===1?'mission':'missions'}</span></span></a>`).join('')||'<p class="muted">None yet.</p>'}</div>
   <h2>Missions</h2><div class="list">${miss.map(m=>`<a class="item" href="#maker/m/${m.id}"><span><b>${esc(full(m))}</b><span class="muted">${m.map.tiles.length} tiles</span></span></a>`).join('')||'<p class="muted">None yet.</p>'}</div>`;
   $('#nm',el).onclick=()=>{const m=S.blankMission();S.put('missions',m);location.hash='maker/m/'+m.id;};
@@ -125,11 +126,12 @@ function missionEditor(el,m,tab){
   else if(!/\(mandatory\)/i.test(m.objectives))warn.push('No objective is marked (mandatory).');
   if(!m.display.length)warn.push('The Display list is empty.');
   body.innerHTML=`${warn.length?`<div class="warn no-print"><b>Before you play</b><ul>${warn.map(w=>`<li>${esc(w)}</li>`).join('')}</ul></div>`:''}
-  <div class="toolbar no-print"><button class="primary" id="pr">Print or save PDF</button><button id="ex">Export file</button><button id="png">Map image</button><button id="dup">Duplicate</button><button class="danger" id="del">Delete</button></div>
+  <div class="toolbar no-print"><button class="primary" id="pr">Print or save PDF</button><button id="ex">Export file</button><button id="send">Send to Fan made</button><button id="png">Map image</button><button id="dup">Duplicate</button><button class="danger" id="del">Delete</button></div>
   <div id="book"></div>`;
   const book=$('#book',body),done=EUS.renderBook(book,null,[m]);
   $('#pr',body).onclick=async()=>{await done;window.print();};
   $('#ex',body).onclick=()=>exportFile(S.bundle(null,[m]),m.title);
+  $('#send',body).onclick=()=>{location.hash='fan/submit/m-'+m.id;};
   $('#png',body).onclick=async()=>EUS.download(EUS.slug(m.title)+'-map.png',await EUS.Map.toDataURL(m.map,512,'image/png'));
   $('#dup',body).onclick=()=>{const c=JSON.parse(JSON.stringify(m));c.id=EUS.uid();c.title=(c.title||'Untitled')+' (copy)';S.put('missions',c);location.hash='maker/m/'+c.id;};
   $('#del',body).onclick=()=>{if(confirm('Delete this mission? This cannot be undone.')){S.remove('missions',m.id);location.hash=camp?'maker/c/'+camp.id:'maker';}};
@@ -146,10 +148,11 @@ function campaignEditor(el,c,tab){
   const body=$('#body',el),save=()=>persist('campaigns',c);
   const missions=()=>c.missions.map(id=>S.get('missions',id)).filter(Boolean);
   if(tab==='preview'){
-    body.innerHTML='<div class="toolbar no-print"><button class="primary" id="pr">Print or save PDF</button><button id="ex">Export file</button><button class="danger" id="del">Delete campaign</button></div><div id="book"></div>';
+    body.innerHTML='<div class="toolbar no-print"><button class="primary" id="pr">Print or save PDF</button><button id="ex">Export file</button><button id="send">Send to Fan made</button><button class="danger" id="del">Delete campaign</button></div><div id="book"></div>';
     const done=EUS.renderBook($('#book',body),c,missions());
     $('#pr',body).onclick=async()=>{await done;window.print();};
     $('#ex',body).onclick=()=>exportFile(S.exportCampaign(c),c.title||'campaign');
+    $('#send',body).onclick=()=>{location.hash='fan/submit/c-'+c.id;};
     $('#del',body).onclick=()=>{if(confirm('Delete this campaign? Its missions stay in your mission list.')){S.remove('campaigns',c.id);location.hash='maker';}};
     return null;
   }

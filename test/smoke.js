@@ -93,6 +93,53 @@ const BASE=process.env.BASE||'http://localhost:8123/';
   await page.goto(BASE+'#maker');
   assert.ok(await page.locator('a.item').count()>=4);
   await noOverflow('maker');await shot('maker');
+  // Guide.
+  await page.goto(BASE+'#guide');
+  assert.ok(await page.locator('section.guide').count()>=5);
+  assert.strictEqual((await braces()).replace(/\{(attack|defense|science|stealth|move|health|damage|noise|perception|order|free|wild|basic_blip|patrol|elite_patrol|elite_guard)\}/g,'').trim(),'','unknown icon in guide');
+  await page.waitForFunction(()=>[...document.images].every(i=>i.complete&&i.naturalWidth>0));
+  await noOverflow('guide');await shot('guide');
+  await page.goto(BASE+'#guide/campaign');await page.waitForTimeout(300);
+  assert.ok(await page.evaluate(()=>Math.abs(document.querySelector('#g-campaign').getBoundingClientRect().top)<200),'guide anchor');
+
+  // Empty fan list, then a submission.
+  await page.goto(BASE+'#fan');
+  await page.waitForFunction(()=>/Nothing here yet/.test(document.querySelector('#fl').textContent));
+  await noOverflow('fan');await shot('fan');
+  await page.goto(BASE+hash+'/preview');
+  await page.click('#send');
+  await page.waitForSelector('#credit');
+  assert.ok(await page.locator('#get').isDisabled(),'download locked until the form is filled');
+  await page.fill('#credit','Tester <b>');
+  await page.fill('#summary','A short test drop.');
+  await page.fill('#focus','Is the door placed well?');
+  await page.check('#agree');
+  const [sdl]=await Promise.all([page.waitForEvent('download'),page.click('#get')]);
+  assert.strictEqual(sdl.suggestedFilename(),'submission-test-drop.eus.json');
+  const subPath=await sdl.path();
+  assert.ok((await page.getAttribute('#send','href')).startsWith('mailto:skirmishgames.app@gmail.com'));
+  await noOverflow('submit');await shot('submit');
+
+  // Publish it into a throwaway copy of the site and read it back.
+  const fs=require('fs'),path=require('path'),os=require('os'),cp=require('child_process');
+  const tmp=fs.mkdtempSync(path.join(os.tmpdir(),'eus-'));
+  const subFile=path.join(tmp,'sub.eus.json');fs.copyFileSync(subPath,subFile);
+  for(const d of ['js','tools','community'])fs.cpSync(path.join(__dirname,'..',d),path.join(tmp,d),{recursive:true});
+  fs.writeFileSync(path.join(tmp,'community/index.json'),'{"entries":[]}');
+  cp.execFileSync('node',[path.join(tmp,'tools/add-submission.js'),subFile],{stdio:'pipe'});
+  await page.route('**/community/**',r=>r.fulfill({contentType:'application/json',body:fs.readFileSync(path.join(tmp,'community',decodeURIComponent(new URL(r.request().url()).pathname.split('/').pop())))}));
+  await page.goto(BASE+'#fan');
+  await page.waitForSelector('#fl a.item');
+  await shot('fan-list');
+  await page.click('#fl a.item');
+  await page.waitForFunction(()=>{const i=document.querySelector('img.map');return i&&i.naturalWidth>100;});
+  assert.ok(await page.locator('main').textContent().then(t=>t.includes('Tester <b>')),'credit shown as plain text');
+  await noOverflow('fan entry');await shot('fan-entry');
+  await page.click('#copy');
+  await page.waitForSelector('canvas');
+  await page.unroute('**/community/**');
+  fs.rmSync(tmp,{recursive:true,force:true});
+
   await page.goto(BASE+'#about');await shot('about');
   await page.click('#theme');await page.goto(BASE+'#rules');await shot('light');
   assert.deepStrictEqual(errors,[]);

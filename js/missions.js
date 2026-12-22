@@ -1,4 +1,4 @@
-// Official mission index and published fan missions.
+// Official mission index.
 window.EUS=window.EUS||{};
 (function(){
 const BOOKS={CB:'Core campaign',WK:'World Killer',NM:'Nemesis',BSO:'Bonus Special Ops'};
@@ -12,7 +12,7 @@ function index(el){
   <input id="q" type="search" placeholder="Search by name, number, tile or enemy" value="${EUS.esc(q)}">
   <div class="chips">${[['all','All'],...Object.entries(BOOKS)].map(([k,v])=>`<button class="chip ${book===k?'on':''}" data-b="${k}">${v}</button>`).join('')}</div>
   <div class="list" id="list"></div>
-  ${EUS.ORIGINALS.length?'<h2>Fan missions</h2><div class="list" id="fan"></div>':''}`;
+  <p class="muted">Missions by other players are on <a href="#fan">Fan made</a>.</p>`;
   const render=()=>{
     const rows=list.filter(m=>(book==='all'||m.book===book)&&(!q||[label(m),(m.tiles||[]).join(' '),(m.display||[]).join(' '),m.boss||''].join(' ').toLowerCase().includes(q)));
     EUS.$('#list',el).innerHTML=rows.map(m=>`<a class="item" href="#missions/${encodeURIComponent(m.id)}">${m.maps&&m.maps[0]&&m.maps[0].img?`<img loading="lazy" src="${EUS.esc(m.maps[0].img)}" alt="">`:''}<span><b>${EUS.esc(label(m))}</b><span class="muted">${BOOKS[m.book]||m.book}, p. ${(m.pages||[]).join(', ')}${m.hq?' · HQ '+EUS.esc(String(m.hq).replace(/^HQ\s*/i,'')):''}</span></span></a>`).join('')||'<p class="muted">No missions match.</p>';
@@ -20,8 +20,6 @@ function index(el){
   EUS.$('#q',el).addEventListener('input',e=>{q=e.target.value.trim().toLowerCase();render();});
   el.querySelectorAll('[data-b]').forEach(b=>b.addEventListener('click',()=>{book=b.dataset.b;el.querySelectorAll('[data-b]').forEach(x=>x.classList.toggle('on',x===b));render();}));
   render();
-  const fan=EUS.$('#fan',el);
-  if(fan)fan.innerHTML=EUS.ORIGINALS.map((b,i)=>`<a class="item" href="#missions/fan/${i}"><span><b>${EUS.esc((b.campaign||b.missions[0]).title)}</b><span class="muted">${b.campaign?b.missions.length+' mission campaign':'Mission'}, version ${EUS.esc((b.campaign||b.missions[0]).version||'1.0')}${(b.campaign||b.missions[0]).author?', by '+EUS.esc((b.campaign||b.missions[0]).author):''}</span></span></a>`).join('');
 }
 const reveal=(title,html)=>html?`<details class="rule"><summary>${EUS.esc(title)}</summary><div class="body">${html}</div></details>`:'';
 // Some Special Ops are printed twice, with and without the expansion figures.
@@ -44,13 +42,6 @@ function detail(el,m){
   ${hidden||after?'<h2>Spoilers</h2>':''}${hidden}${reveal('Debriefing and results',after)}`;
 }
 EUS.MissionsView=function(el,parts){
-  if(parts[0]==='fan'&&EUS.ORIGINALS[+parts[1]]){
-    const b=EUS.ORIGINALS[+parts[1]];
-    el.innerHTML='<p class="no-print"><a href="#missions">All missions</a></p><div class="toolbar no-print"><button id="copy">Copy to my maker</button><button onclick="print()">Print</button></div><div id="book"></div>';
-    EUS.renderBook(EUS.$('#book',el),b.campaign,b.missions.map(EUS.Store.clean));
-    EUS.$('#copy',el).onclick=()=>{const r=EUS.Store.importBundle(JSON.parse(JSON.stringify(b)));location.hash=r.campaign?'maker/c/'+r.campaign.id:'maker/m/'+r.missions[0].id;};
-    return null;
-  }
   const m=parts[0]&&((EUS.OFFICIAL&&EUS.OFFICIAL.missions)||[]).find(x=>x.id===parts[0]);
   if(m)detail(el,m);else index(el);
   return null;

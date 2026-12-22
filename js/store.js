@@ -15,22 +15,37 @@ const all=type=>Object.values(mem[type]).sort((a,b)=>b.updated-a.updated);
 // File format: {format:'eus-mission',v:1,campaign:{...}|null,missions:[...]}
 function bundle(campaign,missions){return{format:'eus-mission',v:1,campaign:campaign||null,missions};}
 function exportCampaign(c){return bundle(c,c.missions.map(id=>get('missions',id)).filter(Boolean));}
+// Imported and published files are other people's text: keep known fields, as plain strings.
+const str=(v,n=20000)=>v==null?'':String(v).slice(0,n);
+const safeId=v=>typeof v==='string'&&/^[\w-]{1,80}$/.test(v)?v:'';
+const rows=(v,keys)=>Array.isArray(v)?v.filter(x=>x&&typeof x==='object').map(x=>Object.fromEntries(keys.map(k=>[k,str(x[k])]))):[];
+const num=v=>Math.max(-200,Math.min(200,+v||0));
+const turn=v=>[0,90,180,270].includes(+v)?+v:0;
 function clean(m){
-  const b=blankMission(),o=Object.assign(b,m||{});
-  for(const k of ['display','specialRules','hidden','next'])if(!Array.isArray(o[k]))o[k]=[];
-  o.map={tiles:((m&&m.map&&m.map.tiles)||[]).filter(p=>EUS.Map.tile(p.id)).map(p=>({id:p.id,x:+p.x||0,y:+p.y||0,r:+p.r||0})),
-         items:((m&&m.map&&m.map.items)||[]).filter(i=>i.t==='label'||EUS.Map.token(i.t)).map(i=>({t:i.t,x:+i.x||0,y:+i.y||0,r:+i.r||0,...(i.t==='label'?{text:String(i.text||'')}:{})}))};
+  m=m||{};const o=blankMission();
+  for(const k of ['number','title','author','version','hq','briefing','objectives','setup','debriefing','rewards','consequences'])if(m[k]!=null)o[k]=str(m[k]);
+  o.id=safeId(m.id)||o.id;o.kind=m.kind==='spec-op'?'spec-op':'mission';o.updated=+m.updated||o.updated;
+  o.display=Array.isArray(m.display)?m.display.map(x=>str(x,80)):[];
+  o.specialRules=rows(m.specialRules,['name','text']);o.hidden=rows(m.hidden,['title','text']);o.next=rows(m.next,['to','when']);
+  o.map={tiles:((m.map&&m.map.tiles)||[]).filter(p=>p&&EUS.Map.tile(p.id)).map(p=>({id:p.id,x:num(p.x),y:num(p.y),r:turn(p.r)})),
+         items:((m.map&&m.map.items)||[]).filter(i=>i&&(i.t==='label'||EUS.Map.token(i.t))).map(i=>({t:i.t,x:num(i.x),y:num(i.y),r:turn(i.r),...(i.t==='label'?{text:str(i.text,40)}:{})}))};
+  return o;
+}
+function cleanCampaign(c){
+  c=c||{};const o=blankCampaign();
+  for(const k of ['title','author','version','intro'])if(c[k]!=null)o[k]=str(c[k]);
+  o.id=safeId(c.id)||o.id;o.rules=rows(c.rules,['name','text']);o.missions=Array.isArray(c.missions)?c.missions.filter(safeId):[];
   return o;
 }
 function importBundle(data){
   if(!data||data.format!=='eus-mission'||!Array.isArray(data.missions))throw new Error('This is not an Earth Under Siege mission file.');
-  const ids={};
-  const missions=data.missions.map(m=>{const c=clean(m);const old=c.id;c.id=get('missions',old)?EUS.uid():old||EUS.uid();ids[old]=c.id;return c;});
-  missions.forEach(m=>{m.next=m.next.map(n=>({to:ids[n.to]||n.to,when:n.when||''}));put('missions',m);});
+  const ids=new Map();
+  const missions=data.missions.map(m=>{const c=clean(m);if(get('missions',c.id))c.id=EUS.uid();ids.set(m&&m.id,c.id);return c;});
+  missions.forEach(m=>{m.next=m.next.map(n=>({to:ids.get(n.to)||n.to,when:n.when}));put('missions',m);});
   let camp=null;
-  if(data.campaign){camp=Object.assign(blankCampaign(),data.campaign);if(get('campaigns',camp.id))camp.id=EUS.uid();
-    camp.missions=(data.campaign.missions||[]).map(i=>ids[i]).filter(Boolean);if(!Array.isArray(camp.rules))camp.rules=[];put('campaigns',camp);}
+  if(data.campaign){camp=cleanCampaign(data.campaign);if(get('campaigns',camp.id))camp.id=EUS.uid();
+    camp.missions=(data.campaign.missions||[]).map(i=>ids.get(i)).filter(Boolean);put('campaigns',camp);}
   return{campaign:camp,missions};
 }
-EUS.Store={blankMission,blankCampaign,put,remove,get,all,bundle,exportCampaign,importBundle,clean,failed:()=>failed};
+EUS.Store={blankMission,blankCampaign,put,remove,get,all,bundle,exportCampaign,importBundle,clean,cleanCampaign,failed:()=>failed};
 })();
