@@ -1,0 +1,136 @@
+/* Look taken from the Earth Under Siege books: navy pages, cyan frames with cut
+   corners, pale mission info boxes, Rajdhani type. */
+@font-face{font-family:Rajdhani;font-weight:500;font-display:swap;src:url(../assets/fonts/rajdhani-latin-500-normal.woff2) format("woff2")}
+@font-face{font-family:Rajdhani;font-weight:600;font-display:swap;src:url(../assets/fonts/rajdhani-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:Rajdhani;font-weight:700;font-display:swap;src:url(../assets/fonts/rajdhani-latin-700-normal.woff2) format("woff2")}
+:root{--bg:#111a33;--bg2:#1b2547;--panel:#202b4f;--panel2:#18213f;--ink:#eef4ff;--mute:#a7b6d6;--edge:#3b5f9a;--cyan:#45d4ff;--cyan-ink:#04202e;--red:#ff6a5c;--red-solid:#c22f27;--box:#e4e8ee;--box-ink:#121a2c;--warn:#ffd08a;--warn-bg:#3b2c14;--board:#0b1124;--grid:#1e2a52;--field:#141c38;--link:#7fe0ff;--cut:12px}
+:root[data-theme=light]{--bg:#e7ecf4;--bg2:#d6deec;--panel:#fff;--panel2:#f2f5fa;--ink:#131c33;--mute:#4c5a78;--edge:#7f9ccb;--cyan:#0b6f9e;--cyan-ink:#fff;--red:#b02a21;--red-solid:#b02a21;--box:#fff;--box-ink:#121a2c;--warn:#6d3f00;--warn-bg:#ffedcb;--board:#c9d2e3;--grid:#b3bfd6;--field:#fff;--link:#075f8a}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+html{background:var(--bg)}
+body{color:var(--ink);font:500 18px/1.45 Rajdhani,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-text-size-adjust:100%;min-height:100vh;
+  background:
+    repeating-radial-gradient(circle at 100% 0,transparent 0 62px,rgba(69,150,255,.07) 63px 64px,transparent 65px 96px) 0 0/100% 620px no-repeat,
+    linear-gradient(180deg,var(--bg2),var(--bg) 420px)}
+b,strong{font-weight:700}
+a{color:var(--link)}
+h1,h2,h3{font-weight:700;line-height:1.15}
+h1{font-size:1.75rem;margin:.6em 0 .5em}
+h2{font-size:1.35rem;margin:1.3em 0 .4em;border-bottom:1px solid var(--edge);padding-bottom:2px}
+h3{font-size:1.12rem;margin:1em 0 .3em;color:var(--cyan)}
+/* Page titles sit between two glowing rules, as mission titles do in the books. */
+main h1{display:flex;align-items:center;gap:12px;text-align:center;justify-content:center;text-shadow:0 0 14px rgba(69,212,255,.45)}
+main h1::before,main h1::after{content:"";flex:1 1 12px;min-width:12px;height:5px;border-top:2px solid var(--cyan);border-bottom:1px solid var(--cyan);box-shadow:0 0 10px var(--cyan);opacity:.75}
+p{margin:.5em 0}
+ul{padding-left:1.25em;margin:.5em 0}
+li::marker{color:var(--cyan)}
+:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
+
+/* Cut-corner frame: the element paints the edge colour, ::before paints the panel. */
+.card,.list a.item,details.rule,.infobox,button,.btn{position:relative;isolation:isolate;border:0;background:var(--edge);
+  clip-path:polygon(var(--cut) 0,100% 0,100% calc(100% - var(--cut)),calc(100% - var(--cut)) 100%,0 100%,0 var(--cut))}
+.card::before,.list a.item::before,details.rule::before,.infobox::before,button::before,.btn::before{content:"";position:absolute;inset:1px;z-index:-1;background:var(--panel);
+  clip-path:polygon(calc(var(--cut) - .5px) 0,100% 0,100% calc(100% - var(--cut) + .5px),calc(100% - var(--cut) + .5px) 100%,0 100%,0 calc(var(--cut) - .5px))}
+
+button,input,select,textarea{font:inherit;color:inherit}
+button,.btn{--cut:9px;padding:8px 14px;cursor:pointer;text-decoration:none;color:var(--ink);display:inline-block;min-height:42px;font-weight:700}
+button:hover,.btn:hover,.list a.item:hover{background:var(--cyan)}
+button.primary,.btn.primary,.chip.on{background:var(--cyan);color:var(--cyan-ink)}
+button.primary::before,.btn.primary::before,.chip.on::before{background:var(--cyan)}
+button.danger{color:var(--red)}
+button:disabled{opacity:.45;cursor:default}
+button:focus-visible,.btn:focus-visible,.list a.item:focus-visible{clip-path:none;outline-offset:1px}
+input,select,textarea{width:100%;background:var(--field);border:1px solid var(--edge);border-radius:2px;padding:8px 10px}
+input[type=checkbox]{width:auto;accent-color:var(--cyan)}
+textarea{min-height:110px;resize:vertical}
+label.f{display:block;margin:.8em 0;font-size:.92rem;color:var(--mute)}
+label.f>*{margin-top:3px;font-size:1.05rem;color:var(--ink)}
+
+.top{position:sticky;top:0;z-index:20;background:var(--panel2);border-bottom:2px solid var(--cyan);box-shadow:0 2px 14px rgba(69,212,255,.25);display:flex;flex-wrap:wrap;align-items:center;padding:6px 12px 0}
+.brand{font-weight:700;font-size:1.35rem;text-decoration:none;color:var(--ink);flex:1;letter-spacing:.01em}
+.icon-btn{background:none;font-size:1.2rem}
+.icon-btn::before{display:none}
+.icon-btn:hover{background:none;color:var(--cyan)}
+.tabs{display:flex;width:100%;gap:4px}
+.tabs a{flex:1;text-align:center;padding:7px 4px 5px;text-decoration:none;color:var(--mute);font-weight:700;clip-path:polygon(10px 0,calc(100% - 10px) 0,100% 100%,0 100%)}
+.tabs a.on{color:var(--cyan-ink);background:var(--cyan)}
+main{max-width:860px;margin:0 auto;padding:12px 12px 90px}
+.card{padding:12px 16px;margin:10px 0}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.row>.grow{flex:1;min-width:140px}
+.muted{color:var(--mute);font-size:.95rem}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}
+.chip{--cut:7px;padding:3px 13px;font-size:.98rem;min-height:34px}
+
+.ico{display:inline-block;border:1px solid var(--edge);border-radius:2px;padding:0 5px;font-size:.82em;font-weight:700;line-height:1.45;white-space:nowrap;background:var(--panel2)}
+.ico.red{background:#c22f27;color:#fff;border-color:#ff8a80}.ico.black{background:#000;color:#fff;border-color:#777}.ico.white{background:#fff;color:#111;border-color:#999}
+.ico.damage,.ico.health{color:var(--red)}
+img.ico-img{height:1.4em;width:auto;vertical-align:-.36em}
+
+.letter{font-weight:700;font-size:1.4rem;color:var(--cyan);margin:18px 0 2px;border-bottom:1px solid var(--edge)}
+details.rule{margin:7px 0;scroll-margin-top:110px}
+details.rule>summary{padding:9px 14px;cursor:pointer;font-weight:700;font-size:1.1rem}
+details.rule>summary::marker{color:var(--cyan)}
+details.rule>summary small{font-weight:500;color:var(--mute);margin-left:8px}
+details.rule .body{padding:0 16px 12px;line-height:1.5}
+.faq{border-left:3px solid var(--cyan);padding:4px 0 4px 12px;margin:12px 0;background:rgba(69,212,255,.07)}
+.faq.errata{border-color:var(--red);background:rgba(255,106,92,.09)}
+.faq .q{font-weight:700}
+.tag{font-size:.75rem;padding:1px 7px;background:var(--cyan);color:var(--cyan-ink);margin-left:8px;vertical-align:middle;font-weight:700}
+.tag.errata{background:var(--red-solid);color:#fff}
+mark{background:#ffe48a;color:#111}
+
+.list a.item{display:flex;gap:12px;align-items:center;padding:10px 14px;margin:7px 0;text-decoration:none;color:var(--ink)}
+.list a.item>span{display:block;min-width:0}
+.list a.item b{display:block;font-size:1.12rem}
+.list a.item img{width:74px;height:58px;object-fit:cover;flex:none;border:1px solid var(--edge)}
+img.map{width:100%;height:auto;border:1px solid var(--cyan);box-shadow:0 0 18px rgba(69,212,255,.28);display:block;margin:14px 0}
+/* The pale box under each setup map. */
+.infobox{--cut:18px;background:var(--cyan);color:var(--box-ink);padding:12px 18px;margin:12px 0}
+.infobox::before{inset:2px;background:var(--box)}
+.infobox>div{margin:.45em 0}
+.infobox .ico{background:#fff;color:#111}
+.infobox .ico.red{background:#c22f27;color:#fff}.infobox .ico.black{background:#000;color:#fff}
+.story{font-style:italic;white-space:pre-line}
+.pre{white-space:pre-line}
+.warn{background:var(--warn-bg);color:var(--warn);border-left:3px solid currentColor;padding:8px 12px;margin:10px 0;font-size:1rem}
+.warn ul{margin:0}
+.warn li::marker{color:currentColor}
+
+/* editor */
+.board-wrap{position:relative;background:var(--board);border:1px solid var(--cyan);box-shadow:0 0 14px rgba(69,212,255,.22);overflow:hidden;height:56vh;min-height:320px;touch-action:none}
+.board-wrap canvas{display:block;width:100%;height:100%;touch-action:none;cursor:grab}
+.zoom{position:absolute;right:8px;top:8px;display:flex;flex-direction:column;gap:6px}
+.zoom button{width:42px;padding:0}
+.toolbar{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
+.toolbar button{flex:1;min-width:78px;padding:8px 6px}
+.sheet{position:fixed;left:0;right:0;bottom:0;max-height:62vh;background:var(--panel2);border-top:2px solid var(--cyan);z-index:30;display:flex;flex-direction:column;box-shadow:0 -8px 30px rgba(0,0,0,.4)}
+.sheet-head{display:flex;gap:6px;align-items:center;padding:8px 10px;flex-wrap:wrap}
+.sheet-head .chips{flex:1;margin:0}
+.sheet-body{overflow:auto;padding:0 10px 14px;display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:8px;align-content:start}
+.sheet-body .pick{--cut:8px;padding:5px;display:flex;flex-direction:column;align-items:center;justify-content:space-between;gap:3px;font-size:.82rem;font-weight:600;line-height:1.15;min-height:100px}
+.pick img{max-width:100%;max-height:68px;object-fit:contain}
+.pick.used{opacity:.38}
+.subtabs{display:flex;gap:5px;margin:10px 0;flex-wrap:wrap;justify-content:center}
+.seq{display:flex;gap:6px;align-items:center;margin:4px 0}
+.seq span.grow{flex:1}
+.seq button{min-height:34px;padding:2px 12px}
+.about li{margin:.3em 0}
+@media (min-width:760px){.sheet{left:auto;width:430px;top:0;max-height:none;border-top:0;border-left:2px solid var(--cyan)}.tabs{width:auto}.top{padding:8px 18px 0}.tabs a{padding:8px 24px 6px}main h1{font-size:2.1rem}}
+.print-only{display:none}
+@media print{
+  :root,:root[data-theme=light]{--bg:#fff;--bg2:#fff;--panel:#fff;--panel2:#fff;--ink:#000;--mute:#444;--edge:#888;--cyan:#0b6f9e;--box:#eef1f5;--box-ink:#000;--link:#000}
+  .top,.no-print,.sheet,.toolbar{display:none!important}
+  html,body{background:#fff;min-height:0}
+  body{font-size:11.5pt}
+  main{max-width:none;padding:0}
+  main h1{text-shadow:none}
+  main h1::before,main h1::after{box-shadow:none}
+  .print-only{display:block}
+  .book-mission{break-before:page}
+  .book-mission:first-child{break-before:auto}
+  img.map{max-height:145mm;width:auto;max-width:100%;margin:6px auto;box-shadow:none;break-inside:avoid}
+  .infobox,.faq{break-inside:avoid;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .card{clip-path:none;background:none;padding:0}
+  .card::before{display:none}
+}
