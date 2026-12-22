@@ -26,8 +26,9 @@ EUS.RulesView=function(el,openId){
   el.innerHTML=`<input id="q" type="search" placeholder="Search rules and FAQ" value="${EUS.esc(query)}" autocomplete="off">
   <div class="chips" role="group" aria-label="Sort rules"><button class="chip ${order==='section'?'on':''}" data-o="section">By section</button><button class="chip ${order==='az'?'on':''}" data-o="az">A to Z</button></div>
   <div class="chips" role="group" aria-label="Filter rules"><button class="chip ${faqOnly?'':'on'}" data-f="0">All rules</button><button class="chip ${faqOnly?'on':''}" data-f="1">With FAQ or errata</button></div>
-  <select id="jump" aria-label="Go to a section"></select>
-  <div class="muted" id="count"></div><div id="list"></div>`;
+  <div class="muted" id="count"></div>
+  <nav id="jump" class="sections" aria-label="Go to a section"></nav>
+  <div id="list"></div>`;
   const list=EUS.$('#list',el);
   const entryHTML=(e,open)=>{
     const faq=e.faq||[];
@@ -61,13 +62,13 @@ EUS.RulesView=function(el,openId){
     for(const e of rows){
       if(!q){
         const h=bySection?section(e):e.title[0].toUpperCase();
-        if(h!==head){head=h;if(bySection){html+=`<h2 class="sect" id="s-${heads.length}">${EUS.esc(h)}</h2>`;heads.push(h);}else html+=`<div class="letter">${EUS.esc(h)}</div>`;}
+        if(h!==head){head=h;if(bySection){html+=`<div class="sect" id="s-${heads.length}"><h2>${EUS.esc(h)}</h2><button class="chip" data-top>All sections</button></div>`;heads.push(h);}else html+=`<div class="letter">${EUS.esc(h)}</div>`;}
       }
       html+=entryHTML(e,false);
     }
     const jump=EUS.$('#jump',el);
     jump.hidden=!heads.length;
-    jump.innerHTML='<option value="">Go to a section</option>'+heads.map((h,i)=>`<option value="s-${i}">${EUS.esc(h)}</option>`).join('');
+    jump.innerHTML=heads.map((h,i)=>`<button class="chip" data-s="s-${i}">${EUS.esc(h)}</button>`).join('');
     list.innerHTML=html||'<p class="muted">Nothing matches that search.</p>';
     EUS.$('#count',el).textContent=`${rows.length} ${rows.length===1?'entry':'entries'}`;
     if(q&&rows.length<=2)list.querySelectorAll('details').forEach(d=>{d.open=true;fill(d);});
@@ -75,7 +76,8 @@ EUS.RulesView=function(el,openId){
   list.addEventListener('toggle',e=>{if(e.target.open)fill(e.target);},true);
   EUS.$('#q',el).addEventListener('input',e=>{query=e.target.value.trim().toLowerCase();render();});
   el.querySelectorAll('[data-o]').forEach(b=>b.addEventListener('click',()=>{order=b.dataset.o;el.querySelectorAll('[data-o]').forEach(x=>x.classList.toggle('on',x===b));render();}));
-  EUS.$('#jump',el).addEventListener('change',e=>{const h=e.target.value&&list.querySelector('#'+e.target.value);if(h)h.scrollIntoView();e.target.value='';});
+  EUS.$('#jump',el).addEventListener('click',e=>{const b=e.target.closest('[data-s]');if(b)list.querySelector('#'+b.dataset.s).scrollIntoView();});
+  list.addEventListener('click',e=>{if(e.target.closest('[data-top]'))window.scrollTo(0,0);});
   el.querySelectorAll('[data-f]').forEach(b=>b.addEventListener('click',()=>{faqOnly=b.dataset.f==='1';el.querySelectorAll('[data-f]').forEach(x=>x.classList.toggle('on',x===b));render();}));
   render();
   if(openId){const d=document.getElementById('r-'+openId);if(d){d.open=true;fill(d);d.scrollIntoView();}}
