@@ -15,7 +15,7 @@ const BASE=process.env.BASE||'http://localhost:8123/';
   await page.goto(BASE);
   const rules=await page.evaluate(()=>EUS.RULES.entries.length);
   assert.ok(rules>0,'rules loaded');
-  assert.strictEqual(await page.locator('#list .sect h2').first().textContent(),'Basics and setup','sections by default');
+  assert.strictEqual(await page.locator('#list .sect h2').first().textContent(),'Basics and Setup','sections by default');
   assert.strictEqual(await page.locator('details.rule').count(),rules,'every rule sits in a section');
   const names=await page.locator('#list .sect h2').allTextContents();
   assert.strictEqual(new Set(names).size,names.length,'no section repeats');

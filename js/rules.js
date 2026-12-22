@@ -2,17 +2,17 @@ window.EUS=window.EUS||{};
 (function(){
 let query='',faqOnly=false,order='section';
 // Sections in the order you meet them at the table. The campaign rules are long, so they split by book page.
-const SECTIONS=['Basics and setup','Rounds and phases','Actions','Map and movement','Stealth and alarm','Combat','Conditions and keywords','Enemies','Cards and gear',
-  'Campaign','Debriefing and HQ','Special Ops, Overlords and players','Assault Mode','Extinction Mode','Bravo Team','World Killer','Nemesis','Errata'];
-const GROUP={Basics:'Basics and setup',Setup:'Basics and setup',Phases:'Rounds and phases',Map:'Map and movement',Movement:'Map and movement',
-  'Stealth and Alarm':'Stealth and alarm','Conditions and Keywords':'Conditions and keywords','Cards and Gear':'Cards and gear'};
+const SECTIONS=['Basics and Setup','Rounds and Phases','Actions','Map and Movement','Stealth and Alarm','Combat','Conditions and Keywords','Enemies','Cards and Gear',
+  'Campaign','Debriefing and HQ','Special Ops, Overlords and Players','Assault Mode','Extinction Mode','Bravo Team','World Killer','Nemesis','Errata'];
+const GROUP={Basics:'Basics and Setup',Setup:'Basics and Setup',Phases:'Rounds and Phases',Map:'Map and Movement',Movement:'Map and Movement',
+  'Stealth and Alarm':'Stealth and Alarm','Conditions and Keywords':'Conditions and Keywords','Cards and Gear':'Cards and Gear'};
 const pageOf=e=>parseInt(e.page,10)||0;
 function section(e){
   if(e.group!=='Campaign')return GROUP[e.group]||e.group||'Other';
   const p=pageOf(e);
   if(p===17)return 'Assault Mode';
   if(p===18)return 'Extinction Mode';
-  if(p>=14&&p<=16)return 'Special Ops, Overlords and players';
+  if(p>=14&&p<=16)return 'Special Ops, Overlords and Players';
   return p>=9?'Debriefing and HQ':'Campaign';
 }
 const rank=s=>{const i=SECTIONS.indexOf(s);return i<0?SECTIONS.length:i;};
@@ -24,8 +24,8 @@ EUS.RulesView=function(el,openId){
   const hay=new Map(sorted.map(e=>[e.id,[e.title,(e.aka||[]).join(' '),e.text,(e.faq||[]).map(f=>f.q+' '+f.a).join(' ')].join(' ').toLowerCase().replace(/[*{}]/g,'')]));
   if(openId)query='',faqOnly=false;
   el.innerHTML=`<input id="q" type="search" placeholder="Search rules and FAQ" value="${EUS.esc(query)}" autocomplete="off">
-  <div class="chips" role="group" aria-label="Sort rules"><button class="chip ${order==='section'?'on':''}" data-o="section">By section</button><button class="chip ${order==='az'?'on':''}" data-o="az">A to Z</button></div>
-  <div class="chips" role="group" aria-label="Filter rules"><button class="chip ${faqOnly?'':'on'}" data-f="0">All rules</button><button class="chip ${faqOnly?'on':''}" data-f="1">With FAQ or errata</button></div>
+  <div class="chips" role="group" aria-label="Sort rules"><button class="chip ${order==='section'?'on':''}" data-o="section">By Section</button><button class="chip ${order==='az'?'on':''}" data-o="az">A to Z</button></div>
+  <div class="chips" role="group" aria-label="Filter rules"><button class="chip ${faqOnly?'':'on'}" data-f="0">All Rules</button><button class="chip ${faqOnly?'on':''}" data-f="1">With FAQ or Errata</button></div>
   <div class="muted" id="count"></div>
   <nav id="jump" class="sections" aria-label="Go to a section"></nav>
   <div id="list"></div>`;
@@ -62,7 +62,7 @@ EUS.RulesView=function(el,openId){
     for(const e of rows){
       if(!q){
         const h=bySection?section(e):e.title[0].toUpperCase();
-        if(h!==head){head=h;if(bySection){html+=`<div class="sect" id="s-${heads.length}"><h2>${EUS.esc(h)}</h2><button class="chip" data-top>All sections</button></div>`;heads.push(h);}else html+=`<div class="letter">${EUS.esc(h)}</div>`;}
+        if(h!==head){head=h;if(bySection){html+=`<div class="sect" id="s-${heads.length}"><h2>${EUS.esc(h)}</h2><button class="chip" data-top>All Sections</button></div>`;heads.push(h);}else html+=`<div class="letter">${EUS.esc(h)}</div>`;}
       }
       html+=entryHTML(e,false);
     }
