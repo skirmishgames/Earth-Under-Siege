@@ -12,7 +12,7 @@ function index(el){
   <input id="q" type="search" placeholder="Search by name, number, tile or enemy" value="${EUS.esc(q)}">
   <div class="chips">${[['all','All'],...Object.entries(BOOKS)].map(([k,v])=>`<button class="chip ${book===k?'on':''}" data-b="${k}">${v}</button>`).join('')}</div>
   <div class="list" id="list"></div>
-  <p class="muted">Missions by other players are on <a href="#fan">Fan made</a>.</p>`;
+  <p class="muted">Missions by other players are on <a href="#fan">Fan Made</a>.</p>`;
   const render=()=>{
     const rows=list.filter(m=>(book==='all'||m.book===book)&&(!q||[label(m),(m.tiles||[]).join(' '),(m.display||[]).join(' '),m.boss||''].join(' ').toLowerCase().includes(q)));
     EUS.$('#list',el).innerHTML=rows.map(m=>`<a class="item" href="#missions/${encodeURIComponent(m.id)}">${m.maps&&m.maps[0]&&m.maps[0].img?`<img loading="lazy" src="${EUS.esc(m.maps[0].img)}" alt="">`:''}<span><b>${EUS.esc(label(m))}</b><span class="muted">${BOOKS[m.book]||m.book}, p. ${(m.pages||[]).join(', ')}${m.hq?' · HQ '+EUS.esc(String(m.hq).replace(/^HQ\s*/i,'')):''}</span></span></a>`).join('')||'<p class="muted">No missions match.</p>';

@@ -1,4 +1,4 @@
-// Fan made: published fan missions and campaigns, and the form that sends one in.
+// Fan Made: published fan missions and campaigns, and the form that sends one in.
 window.EUS=window.EUS||{};
 (function(){
 const S=EUS.Store,{esc,$}=EUS;
@@ -18,7 +18,7 @@ const boxes=list=>(list||[]).map(b=>BOXES[b]||b).join(', ');
 const mail=(subject,body)=>`mailto:${EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
 
 function list(el){
-  el.innerHTML=`<h1>Fan made</h1>
+  el.innerHTML=`<h1>Fan Made</h1>
   <p>Missions and campaigns by other players. Open one to read it, print it or copy it into your maker.</p>
   <div class="toolbar"><a class="btn primary" href="#fan/submit">Submit yours</a><a class="btn" href="#guide">How to make one</a></div>
   <input id="fq" type="search" placeholder="Search by title or author" value="${esc(query)}">
@@ -45,10 +45,10 @@ async function entry(el,id){
     const r=await fetch('community/'+encodeURIComponent(e.id)+'.eus.json',{cache:'no-cache'});
     if(!r.ok)throw new Error('The mission file did not load. Reload the page to try again.');
     data=await r.json();
-  }catch(x){el.innerHTML=`<p><a href="#fan">All fan made</a></p><p class="warn">${esc(x.message)}</p>`;return;}
+  }catch(x){el.innerHTML=`<p><a href="#fan">All Fan Made</a></p><p class="warn">${esc(x.message)}</p>`;return;}
   const missions=data.missions.map(S.clean),campaign=data.campaign?S.cleanCampaign(data.campaign):null;
   const feedback=['Title: '+e.title+' (version '+e.version+')','Operatives:','HQ level:','Rounds played:','Result (won or lost):','What dragged or felt unfair:','Which rules were unclear:',...(e.focus||[]).map(f=>f+'\nAnswer:'),'Anything else:'].join('\n');
-  el.innerHTML=`<p class="no-print"><a href="#fan">All fan made</a></p>
+  el.innerHTML=`<p class="no-print"><a href="#fan">All Fan Made</a></p>
   <div class="no-print"><p class="muted">${kind(e)} by ${esc(e.author)}${e.bgg?` (BGG: <a href="https://boardgamegeek.com/user/${encodeURIComponent(e.bgg)}" target="_blank" rel="noopener">${esc(e.bgg)}</a>)`:''}, version ${esc(e.version)} ${status(e)}</p>
   ${e.summary?`<p>${esc(e.summary)}</p>`:''}
   ${e.boxes&&e.boxes.length?`<p class="muted">You need: ${esc(boxes(e.boxes))}</p>`:''}
@@ -87,7 +87,7 @@ function problems(m){
 function submit(el,pre){
   const camps=S.all('campaigns'),miss=S.all('missions');
   const opt=(p,o,fallback)=>`<option value="${p}-${esc(o.id)}">${esc(o.title||fallback)}</option>`;
-  el.innerHTML=`<p><a href="#fan">All fan made</a></p><h1>Send in your work</h1>
+  el.innerHTML=`<p><a href="#fan">All Fan Made</a></p><h1>Send in your work</h1>
   <ol><li>Choose a mission or campaign you saved in the maker.</li><li>Fill in the form and download the submission file.</li><li>Email the file to <a href="mailto:${EMAIL}">${EMAIL}</a>.</li></ol>
   <p>Ivan reads each one before it goes up, and replies if something needs changing.</p>
   ${camps.length||miss.length?'':'<p class="warn">Nothing saved in this browser yet. <a href="#maker">Make a mission</a> or import a file in the maker first.</p>'}

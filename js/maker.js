@@ -126,7 +126,7 @@ function missionEditor(el,m,tab){
   else if(!/\(mandatory\)/i.test(m.objectives))warn.push('No objective is marked (mandatory).');
   if(!m.display.length)warn.push('The Display list is empty.');
   body.innerHTML=`${warn.length?`<div class="warn no-print"><b>Before you play</b><ul>${warn.map(w=>`<li>${esc(w)}</li>`).join('')}</ul></div>`:''}
-  <div class="toolbar no-print"><button class="primary" id="pr">Print or save PDF</button><button id="ex">Export file</button><button id="send">Send to Fan made</button><button id="png">Map image</button><button id="dup">Duplicate</button><button class="danger" id="del">Delete</button></div>
+  <div class="toolbar no-print"><button class="primary" id="pr">Print or save PDF</button><button id="ex">Export file</button><button id="send">Send to Fan Made</button><button id="png">Map image</button><button id="dup">Duplicate</button><button class="danger" id="del">Delete</button></div>
   <div id="book"></div>`;
   const book=$('#book',body),done=EUS.renderBook(book,null,[m]);
   $('#pr',body).onclick=async()=>{await done;window.print();};
@@ -148,7 +148,7 @@ function campaignEditor(el,c,tab){
   const body=$('#body',el),save=()=>persist('campaigns',c);
   const missions=()=>c.missions.map(id=>S.get('missions',id)).filter(Boolean);
   if(tab==='preview'){
-    body.innerHTML='<div class="toolbar no-print"><button class="primary" id="pr">Print or save PDF</button><button id="ex">Export file</button><button id="send">Send to Fan made</button><button class="danger" id="del">Delete campaign</button></div><div id="book"></div>';
+    body.innerHTML='<div class="toolbar no-print"><button class="primary" id="pr">Print or save PDF</button><button id="ex">Export file</button><button id="send">Send to Fan Made</button><button class="danger" id="del">Delete campaign</button></div><div id="book"></div>';
     const done=EUS.renderBook($('#book',body),c,missions());
     $('#pr',body).onclick=async()=>{await done;window.print();};
     $('#ex',body).onclick=()=>exportFile(S.exportCampaign(c),c.title||'campaign');

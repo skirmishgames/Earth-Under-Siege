@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /*
-  Publishes a fan submission to the Fan made page.
+  Publishes a fan submission to the Fan Made page.
 
   node tools/add-submission.js <file.eus.json> [--summary "text"] [--credit "name"] [--playtested] [--id slug] [--dry]
   node tools/add-submission.js --feedback <id> [--version 1.1]   one playtest report; 3 makes it Playtested

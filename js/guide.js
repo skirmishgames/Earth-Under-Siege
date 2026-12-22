@@ -80,7 +80,7 @@ const SECTIONS=[
 <ul>
 <li><b>Export file</b> on a Preview tab saves a mission or campaign. <b>Import file</b> on the maker's front page loads it, on any device.</li>
 <li><b>Print or save PDF</b> makes a booklet with the maps. <b>Map image</b> saves the map alone.</li>
-<li>To publish on <a href="#fan">Fan made</a>, press <b>Send to Fan made</b> on a Preview tab, or use the <a href="#fan/submit">submission form</a>. Download the file, then email it in.</li>
+<li>To publish on <a href="#fan">Fan Made</a>, press <b>Send to Fan Made</b> on a Preview tab, or use the <a href="#fan/submit">submission form</a>. Download the file, then email it in.</li>
 <li>An entry counts as playtested after three players send feedback.</li>
 </ul>
 <p>Write your own text. Don't copy missions from the official books.</p>`]];
