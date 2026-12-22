@@ -6,6 +6,7 @@ const ABOUT=`
 <h1>About</h1>
 <p>A fan workshop for Earth Under Siege, the cooperative board game designed by Steve Kozlowski. Look up rules and FAQ answers, browse the official missions, write your own missions and campaigns, and share them on the Fan made page. The <a href="#guide">designer's guide</a> shows how.</p>
 <p>Rules text, mission text, tile art and token art are used with permission from Dark Horizon Games. Earth Under Siege and its art belong to Dark Horizon Games. Art by Todd Ulrich, tile art by Henning Ludvigsen.</p>
+<p>Get the game and news about it from the publisher: <a href="https://www.aresgames.eu/games/earth-under-siege" target="_blank" rel="noopener">Earth Under Siege at Ares Games</a>.</p>
 <p>Where this site and the printed rules differ, the printed rules and the official FAQ win.</p>
 <p>The Rajdhani typeface is by Indian Type Foundry, used under the SIL Open Font License.</p>
 <h2>Your work</h2>

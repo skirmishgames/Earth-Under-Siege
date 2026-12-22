@@ -69,6 +69,7 @@ img.ico-img{height:1.4em;width:auto;vertical-align:-.36em}
 
 .letter{font-weight:700;font-size:1.4rem;color:var(--cyan);margin:18px 0 2px;border-bottom:1px solid var(--edge)}
 details.rule{margin:7px 0;scroll-margin-top:110px}
+.sect{scroll-margin-top:110px}
 details.rule>summary{padding:9px 14px;cursor:pointer;font-weight:700;font-size:1.1rem}
 details.rule>summary::marker{color:var(--cyan)}
 details.rule>summary small{font-weight:500;color:var(--mute);margin-left:8px}

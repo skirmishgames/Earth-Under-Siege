@@ -2,7 +2,7 @@
 
 A fan tool for Earth Under Siege (Dark Horizon Games), at https://eus.skirmishgames.app
 
-- Rules: searchable A to Z, with the FAQ and errata beside each entry
+- Rules: searchable, listed by section or A to Z, with the FAQ and errata beside each entry
 - Missions: index of the official missions and Special Ops
 - Maker: build maps from the game's tiles and tokens, write missions and campaigns, print them or export them as a file
 - Fan made: missions and campaigns by other players, with a form to send yours in

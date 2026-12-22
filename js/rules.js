@@ -1,6 +1,21 @@
 window.EUS=window.EUS||{};
 (function(){
-let query='',faqOnly=false;
+let query='',faqOnly=false,order='section';
+// Sections in the order you meet them at the table. The campaign rules are long, so they split by book page.
+const SECTIONS=['Basics and setup','Rounds and phases','Actions','Map and movement','Stealth and alarm','Combat','Conditions and keywords','Enemies','Cards and gear',
+  'Campaign','Debriefing and HQ','Special Ops, Overlords and players','Assault Mode','Extinction Mode','Bravo Team','World Killer','Nemesis','Errata'];
+const GROUP={Basics:'Basics and setup',Setup:'Basics and setup',Phases:'Rounds and phases',Map:'Map and movement',Movement:'Map and movement',
+  'Stealth and Alarm':'Stealth and alarm','Conditions and Keywords':'Conditions and keywords','Cards and Gear':'Cards and gear'};
+const pageOf=e=>parseInt(e.page,10)||0;
+function section(e){
+  if(e.group!=='Campaign')return GROUP[e.group]||e.group||'Other';
+  const p=pageOf(e);
+  if(p===17)return 'Assault Mode';
+  if(p===18)return 'Extinction Mode';
+  if(p>=14&&p<=16)return 'Special Ops, Overlords and players';
+  return p>=9?'Debriefing and HQ':'Campaign';
+}
+const rank=s=>{const i=SECTIONS.indexOf(s);return i<0?SECTIONS.length:i;};
 EUS.RulesView=function(el,openId){
   const data=(EUS.RULES&&EUS.RULES.entries)||[];
   const sorted=data.slice().sort((a,b)=>a.title.localeCompare(b.title,'en',{sensitivity:'base'}));
@@ -9,7 +24,9 @@ EUS.RulesView=function(el,openId){
   const hay=new Map(sorted.map(e=>[e.id,[e.title,(e.aka||[]).join(' '),e.text,(e.faq||[]).map(f=>f.q+' '+f.a).join(' ')].join(' ').toLowerCase().replace(/[*{}]/g,'')]));
   if(openId)query='',faqOnly=false;
   el.innerHTML=`<input id="q" type="search" placeholder="Search rules and FAQ" value="${EUS.esc(query)}" autocomplete="off">
-  <div class="chips"><button class="chip ${faqOnly?'':'on'}" data-f="0">All rules</button><button class="chip ${faqOnly?'on':''}" data-f="1">With FAQ or errata</button></div>
+  <div class="chips" role="group" aria-label="Sort rules"><button class="chip ${order==='section'?'on':''}" data-o="section">By section</button><button class="chip ${order==='az'?'on':''}" data-o="az">A to Z</button></div>
+  <div class="chips" role="group" aria-label="Filter rules"><button class="chip ${faqOnly?'':'on'}" data-f="0">All rules</button><button class="chip ${faqOnly?'on':''}" data-f="1">With FAQ or errata</button></div>
+  <select id="jump" aria-label="Go to a section"></select>
   <div class="muted" id="count"></div><div id="list"></div>`;
   const list=EUS.$('#list',el);
   const entryHTML=(e,open)=>{
@@ -36,19 +53,29 @@ EUS.RulesView=function(el,openId){
   function render(){
     const q=query;
     let rows=sorted.filter(e=>(!faqOnly||(e.faq||[]).length)&&(!q||q.split(/\s+/).every(t=>hay.get(e.id).includes(t))));
-    // Title matches first while searching, alphabetical otherwise.
+    // Title matches first while searching. Otherwise by section (book page order) or A to Z.
+    const bySection=!q&&order==='section';
+    if(bySection)rows=rows.slice().sort((a,b)=>rank(section(a))-rank(section(b))||pageOf(a)-pageOf(b));
     if(q)rows=rows.map(e=>[(e.title+' '+(e.aka||[]).join(' ')).toLowerCase().includes(q)?0:1,e]).sort((a,b)=>a[0]-b[0]).map(r=>r[1]);
-    let html='',letter='';
+    let html='',head='';const heads=[];
     for(const e of rows){
-      if(!q){const l=e.title[0].toUpperCase();if(l!==letter){letter=l;html+=`<div class="letter">${EUS.esc(l)}</div>`;}}
+      if(!q){
+        const h=bySection?section(e):e.title[0].toUpperCase();
+        if(h!==head){head=h;if(bySection){html+=`<h2 class="sect" id="s-${heads.length}">${EUS.esc(h)}</h2>`;heads.push(h);}else html+=`<div class="letter">${EUS.esc(h)}</div>`;}
+      }
       html+=entryHTML(e,false);
     }
+    const jump=EUS.$('#jump',el);
+    jump.hidden=!heads.length;
+    jump.innerHTML='<option value="">Go to a section</option>'+heads.map((h,i)=>`<option value="s-${i}">${EUS.esc(h)}</option>`).join('');
     list.innerHTML=html||'<p class="muted">Nothing matches that search.</p>';
     EUS.$('#count',el).textContent=`${rows.length} ${rows.length===1?'entry':'entries'}`;
     if(q&&rows.length<=2)list.querySelectorAll('details').forEach(d=>{d.open=true;fill(d);});
   }
   list.addEventListener('toggle',e=>{if(e.target.open)fill(e.target);},true);
   EUS.$('#q',el).addEventListener('input',e=>{query=e.target.value.trim().toLowerCase();render();});
+  el.querySelectorAll('[data-o]').forEach(b=>b.addEventListener('click',()=>{order=b.dataset.o;el.querySelectorAll('[data-o]').forEach(x=>x.classList.toggle('on',x===b));render();}));
+  EUS.$('#jump',el).addEventListener('change',e=>{const h=e.target.value&&list.querySelector('#'+e.target.value);if(h)h.scrollIntoView();e.target.value='';});
   el.querySelectorAll('[data-f]').forEach(b=>b.addEventListener('click',()=>{faqOnly=b.dataset.f==='1';el.querySelectorAll('[data-f]').forEach(x=>x.classList.toggle('on',x===b));render();}));
   render();
   if(openId){const d=document.getElementById('r-'+openId);if(d){d.open=true;fill(d);d.scrollIntoView();}}
