@@ -30,7 +30,7 @@ const SECTIONS=[
 <p><b>Rules tab:</b> HQ level for Assault Mode, objectives, setup, the Display list, special rules and hidden sections.</p>
 <ul>
 <li>Put each objective on its own line and write (mandatory) after the ones needed to win.</li>
-<li>Add Display enemies from the lowest initiative to the highest. The arrows reorder them.</li>
+<li>Pick Display enemies from their cards, one for each initiative slot from 1 to 7. The maker keeps them in order. <b>Empower</b> flips a card to its stronger side.</li>
 <li>A hidden section holds text the players must not read yet. Give it a heading that says when to open it.</li>
 </ul>
 <p>Text fields understand <code>**bold**</code>, <code>*italic*</code> and lines starting with <code>- </code> for lists. Type a name in curly brackets to get an icon:</p>

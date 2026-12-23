@@ -4,7 +4,7 @@ A fan tool for Earth Under Siege (Dark Horizon Games), at https://eus.skirmishga
 
 - Rules: searchable, listed by section or A to Z, with the FAQ and errata beside each entry
 - Missions: index of the official missions and Special Ops
-- Maker: build maps from the game's tiles and tokens, write missions and campaigns, print them or export them as a file
+- Maker: build maps from the game's tiles and tokens, write missions and campaigns, print them or export them as a file. Enemies are picked from their cards
 - Fan Made: missions and campaigns by other players, with a form to send yours in
 - Guide: how to use the maker and how to design missions and campaigns
 
@@ -39,3 +39,4 @@ Commit and push to put it live. `--list` shows the entries and `--remove <id>` t
 - `js/data/` game data: tiles, tokens, rules, official missions
 - `community/` published fan work: `index.json` plus one `.eus.json` file per entry
 - `assets/` tile and token art, official setup maps, font
+- `assets/enemies/` enemy cards (both sides) and Overlord dashboards, listed in `js/data/enemies.js`

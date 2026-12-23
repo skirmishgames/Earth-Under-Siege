@@ -2,8 +2,6 @@
 window.EUS=window.EUS||{};
 (function(){
 const S=EUS.Store,{esc,$}=EUS;
-const ENEMIES=['Vormacht Grunts','Vormacht Heavy','Vormacht Fireteam','Ravagers','Reaver','Stalkers','Spotter Drones','Gun Drone','Dominator','Enslaver','Warleader','Warbringer','Headhunter','Marauder','Mind Killer','Gate Shaper','Hunter Killer','Berserker','Awakened','Thought Reaper','Assault Drone'];
-const BOSSES=['Kaazag','Gravity Maw','World Killer','The Seer','The Crippler','The Shadow Hunter','Fist of Kaazag','Thought Eater','The Void','Red Death','Ultimate Horror','The Harbinger','The Juggernaut','The Flayer'];
 const RULE_STARTERS=[
  ['The Alarm','If the alarm is triggered, ...'],
  ['Time Limit','The Operatives have N rounds to complete their objectives. ...'],
@@ -35,6 +33,7 @@ EUS.renderBook=function(el,campaign,missions,opts={}){
     ${m.map.tiles.length||m.map.items.length?`<img class="map" data-map="${esc(m.id)}" alt="Setup map for ${esc(m.title)}">`:''}
     ${tiles.length?`<p class="muted">Tiles: ${esc(tiles.join(', '))}</p>`:''}
     ${info?`<div class="infobox">${info}</div>`:''}
+    ${EUS.Enemies.strip(m.display)}
     ${m.specialRules.length?'<h2>Special rules</h2><ul>'+m.specialRules.map(r=>`<li><b>${esc(r.name)}:</b> ${EUS.inline(r.text).replace(/\n/g,'<br>')}</li>`).join('')+'</ul>':''}
     ${m.hidden.map(h=>opts.spoilers?spoil(esc(h.title||'Do not read until told'),EUS.md(h.text)):`<div class="card"><h3>${esc(h.title||'Do not read until told')}</h3>${EUS.md(h.text)}</div>`).join('')}
     ${spoil('Debriefing and results',block('Debriefing',m.debriefing)+block('Rewards',m.rewards)+block('Consequences',m.consequences)+block('Next mission',next))}
@@ -95,25 +94,20 @@ function missionEditor(el,m,tab){
     body.innerHTML=`<label class="f">Assault Mode HQ level<select data-k="hq">${['','I','II','III','IV','V'].map(v=>`<option value="${v}" ${m.hq===v?'selected':''}>${v||'Not set'}</option>`).join('')}</select></label>
     ${field('Objectives','objectives',m.objectives,true,'Hack the terminal (mandatory).\nKill the Warleader.')}
     ${field('Setup','setup',m.setup,true,'Place all Operatives at the Insertion Point.')}
-    <h2>Display</h2><p class="muted">Enemies in initiative order.</p><div id="disp"></div>
-    <div class="row"><select id="enemy" class="grow"><option value="">Add an enemy</option><optgroup label="Enemies">${ENEMIES.map(e=>`<option>${e}</option>`).join('')}</optgroup><optgroup label="Empowered">${ENEMIES.map(e=>`<option>${e} (Empowered)</option>`).join('')}</optgroup><optgroup label="Bosses">${BOSSES.map(e=>`<option>${e}</option>`).join('')}</optgroup></select></div>
+    <h2>Display</h2><p class="muted">The enemies in this mission, in initiative order.</p><div id="disp"></div>
     <h2>Special rules</h2><div id="sr"></div><div class="row"><button data-add="specialRules">Add a rule</button><select id="starter" class="grow"><option value="">Start from a common rule</option>${RULE_STARTERS.map((r,i)=>`<option value="${i}">${r[0]}</option>`).join('')}</select></div>
     <h2>Hidden sections</h2><p class="muted">"Do not read until" text, revealed during play.</p><div id="hid"></div><button data-add="hidden">Add a hidden section</button>`;
     bind(body,m,save);
     const disp=$('#disp',body),sr=$('#sr',body),hid=$('#hid',body);
-    const drawDisp=()=>{disp.innerHTML=m.display.map((d,i)=>`<div class="seq"><span class="grow">${i+1}. ${esc(d)}</span><button data-up="${i}" aria-label="Move up" ${i?'':'disabled'}>&uarr;</button><button data-rm="${i}" aria-label="Remove">&times;</button></div>`).join('');};
     const pairs=(box,key,a,al,ph)=>{box.innerHTML=m[key].map((r,i)=>`<div class="card"><label class="f">${al}<input data-p="${key}" data-i="${i}" data-f="${a}" value="${esc(r[a])}" placeholder="${ph}"></label><label class="f">Text<textarea data-p="${key}" data-i="${i}" data-f="text">${esc(r.text)}</textarea></label><button class="danger" data-drop="${key}:${i}">Remove</button></div>`).join('');};
     const drawSR=()=>pairs(sr,'specialRules','name','Rule name','The Alarm');
     const drawH=()=>pairs(hid,'hidden','title','Heading','Do not read until the terminal is hacked');
-    drawDisp();drawSR();drawH();
-    $('#enemy',body).onchange=e=>{if(e.target.value){m.display.push(e.target.value);e.target.value='';save();drawDisp();}};
+    EUS.Enemies.picker(disp,m.display,save);drawSR();drawH();
     $('#starter',body).onchange=e=>{const r=RULE_STARTERS[e.target.value];if(r){m.specialRules.push({name:r[0],text:r[1]});save();drawSR();}e.target.value='';};
     body.addEventListener('input',e=>{const d=e.target.dataset;if(d.p){m[d.p][d.i][d.f]=e.target.value;save();}});
     body.addEventListener('click',e=>{
       const d=e.target.dataset;
-      if(d.up!=null){const i=+d.up;[m.display[i-1],m.display[i]]=[m.display[i],m.display[i-1]];drawDisp();}
-      else if(d.rm!=null){m.display.splice(+d.rm,1);drawDisp();}
-      else if(d.add){m[d.add].push(d.add==='hidden'?{title:'',text:''}:{name:'',text:''});d.add==='hidden'?drawH():drawSR();}
+      if(d.add){m[d.add].push(d.add==='hidden'?{title:'',text:''}:{name:'',text:''});d.add==='hidden'?drawH():drawSR();}
       else if(d.drop){const [k,i]=d.drop.split(':');m[k].splice(+i,1);k==='hidden'?drawH():drawSR();}
       else return;
       save();

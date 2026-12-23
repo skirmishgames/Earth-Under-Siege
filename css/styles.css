@@ -69,6 +69,24 @@ img.ico-img{height:1.4em;width:auto;vertical-align:-.36em}
 
 .letter{font-weight:700;font-size:1.4rem;color:var(--cyan);margin:18px 0 2px;border-bottom:1px solid var(--edge)}
 details.rule{margin:7px 0;scroll-margin-top:110px}
+.ecards{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px;margin:8px 0;align-items:start}
+button.ecard{display:flex;flex-direction:column;gap:4px;padding:4px;clip-path:none;background:var(--edge);border-radius:8px;font-size:.85rem;line-height:1.15;min-width:0}
+button.ecard::before{border-radius:7px}
+button.ecard img{width:100%;border-radius:6px}
+button.ecard.wide{grid-column:span 2}
+.epick button.ecard.on{background:var(--cyan);box-shadow:0 0 0 3px var(--cyan)}
+.seq button.ecard{flex:none;width:46px;padding:2px}
+.seq button.ecard.wide{width:74px}
+.seq button[aria-pressed=true]{color:var(--cyan)}
+dialog#cardview{border:1px solid var(--edge);border-radius:10px;background:var(--bg);color:var(--ink);padding:10px;width:min(440px,94vw);max-height:96vh}
+dialog#cardview.wide{width:min(1100px,96vw)}
+dialog#cardview::backdrop{background:rgba(3,8,20,.82)}
+dialog#cardview img{display:block;max-width:100%;max-height:calc(96vh - 90px);margin:0 auto;border-radius:8px}
+dialog#cardview .pan{overflow:auto}
+dialog#cardview .pan img{cursor:zoom-in}
+dialog#cardview .pan.zoom img{max-width:none;max-height:none;width:1100px;cursor:zoom-out}
+dialog#cardview p{margin:8px 0 0;text-align:center}
+dialog#cardview .row{justify-content:center;margin-top:8px}
 .sections{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:6px;margin:8px 0}
 .sections[hidden]{display:none}
 .sections .chip{line-height:1.2}
