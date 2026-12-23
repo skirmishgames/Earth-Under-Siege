@@ -13,6 +13,18 @@ const BASE=process.env.BASE||'http://localhost:8123/';
   const shot=n=>process.env.SHOTS?page.screenshot({path:`${process.env.SHOTS}/${n}.png`}):null;
 
   await page.goto(BASE);
+  const marks=await page.$$eval('link[rel=icon],link[rel=apple-touch-icon]',l=>l.map(x=>x.href));
+  assert.strictEqual(marks.length,3,'the site has its own tab icon');
+  for(const url of marks)assert.ok((await page.request.get(url)).ok(),'icon loads: '+url);
+  const tiles=await page.locator('.tile').count();
+  assert.strictEqual(tiles,9,'home shows a tile for every section');
+  assert.strictEqual(await page.locator('.tabs a.on').textContent(),'Home');
+  await page.evaluate(()=>Promise.all([...document.querySelectorAll('#view img')].map(i=>i.decode())));
+  await noOverflow('home');await shot('home');
+  for(const to of await page.locator('.tile').evaluateAll(a=>a.map(x=>x.getAttribute('href')))){
+    assert.strictEqual(await page.locator(`.tabs a[href="${to}"]`).count(),1,'tile '+to+' has a menu entry');
+  }
+  await page.click('.tile[href="#rules"]');
   const rules=await page.evaluate(()=>EUS.RULES.entries.length);
   assert.ok(rules>0,'rules loaded');
   assert.strictEqual(await page.locator('#list .sect h2').first().textContent(),'Basics and Setup','sections by default');
@@ -42,6 +54,34 @@ const BASE=process.env.BASE||'http://localhost:8123/';
   await page.evaluate(()=>document.querySelectorAll('details.rule').forEach(d=>d.open=true));
   await page.waitForTimeout(500);
   assert.strictEqual(await braces(),'','unknown icon in rules');
+
+  await page.goto(BASE+'#icons');
+  const icons=await page.evaluate(()=>EUS.ICON_GROUPS.reduce((n,g)=>n+g.items.length,0));
+  assert.strictEqual(await page.locator('.leg').count(),icons);
+  await page.evaluate(()=>Promise.all([...document.querySelectorAll('.leg img')].map(i=>{i.loading='eager';return i.decode();})));
+  await noOverflow('icons');await shot('icons');
+  await page.fill('#iq','barricade');
+  assert.strictEqual(await page.locator('.leg').count(),1,'icon search');
+  await page.fill('#iq','');
+
+  await page.goto(BASE+'#operatives');
+  const ops=await page.evaluate(()=>EUS.OPERATIVES.map(o=>o.id));
+  const decode=()=>page.evaluate(()=>Promise.all([...document.querySelectorAll('#view img')].map(i=>i.decode())));
+  assert.strictEqual(await page.locator('.opcard').count(),ops.length);
+  await decode();await noOverflow('operatives');await shot('operatives');
+  await page.click('[data-role="psi"]');
+  assert.strictEqual(await page.locator('.opcard').count(),2,'operative role filter');
+  await page.click('[data-role="all"]');
+  for(const id of ops){
+    await page.goto(BASE+'#operatives/'+id);
+    await page.waitForSelector('.dossier');
+    await decode();await noOverflow('operative '+id);
+    for(const full of await page.locator('[data-art="-full"]').all()){await full.click();await decode();}
+  }
+  for(let i=1;i<=7;i++){
+    await page.goto(BASE+'#operatives/team/'+i);
+    await page.waitForSelector('.teamtext');await noOverflow('team '+i);
+  }
 
   await page.goto(BASE+'#missions');
   const n=await page.evaluate(()=>EUS.OFFICIAL.missions.length);
@@ -157,10 +197,21 @@ const BASE=process.env.BASE||'http://localhost:8123/';
   await page.goto(BASE+'#guide/campaign');await page.waitForTimeout(300);
   assert.ok(await page.evaluate(()=>Math.abs(document.querySelector('#g-campaign').getBoundingClientRect().top)<200),'guide anchor');
 
+  // Published entries offer their PDF.
+  for(const e of require('../community/index.json').entries){
+    await page.goto(BASE+'#fan/'+e.id);
+    await page.waitForFunction(()=>{const i=[...document.querySelectorAll('#book img')];return i.length&&i.every(x=>x.complete&&x.naturalWidth>0);});
+    if(e.pdf){
+      const [p]=await Promise.all([page.waitForEvent('download'),page.click('#pdf')]);
+      assert.ok(require('fs').statSync(await p.path()).size>50000,e.id+' PDF');
+    }
+  }
   // Empty fan list, then a submission.
+  await page.route('**/community/index.json',r=>r.fulfill({contentType:'application/json',body:'{"entries":[]}'}));
   await page.goto(BASE+'#fan');
   await page.waitForFunction(()=>/Nothing here yet/.test(document.querySelector('#fl').textContent));
   await noOverflow('fan');await shot('fan');
+  await page.unroute('**/community/index.json');
   await page.goto(BASE+hash+'/preview');
   await page.click('#send');
   await page.waitForSelector('#credit');
@@ -181,7 +232,7 @@ const BASE=process.env.BASE||'http://localhost:8123/';
   const subFile=path.join(tmp,'sub.eus.json');fs.copyFileSync(subPath,subFile);
   for(const d of ['js','tools','community'])fs.cpSync(path.join(__dirname,'..',d),path.join(tmp,d),{recursive:true});
   fs.writeFileSync(path.join(tmp,'community/index.json'),'{"entries":[]}');
-  cp.execFileSync('node',[path.join(tmp,'tools/add-submission.js'),subFile],{stdio:'pipe'});
+  cp.execFileSync('node',[path.join(tmp,'tools/add-submission.js'),subFile,'--no-pdf'],{stdio:'pipe'});
   await page.route('**/community/**',r=>r.fulfill({contentType:'application/json',body:fs.readFileSync(path.join(tmp,'community',decodeURIComponent(new URL(r.request().url()).pathname.split('/').pop())))}));
   await page.goto(BASE+'#fan');
   await page.waitForSelector('#fl a.item');
@@ -195,6 +246,9 @@ const BASE=process.env.BASE||'http://localhost:8123/';
   await page.unroute('**/community/**');
   fs.rmSync(tmp,{recursive:true,force:true});
 
+  await page.goto(BASE+'#resources');
+  assert.strictEqual(await page.locator('.list a.item[href*="youtube.com/watch"]').count(),2,'resource links');
+  await noOverflow('resources');await shot('resources');
   await page.goto(BASE+'#about');await shot('about');
   await page.click('#theme');await page.goto(BASE+'#rules');await shot('light');
   assert.deepStrictEqual(errors,[]);

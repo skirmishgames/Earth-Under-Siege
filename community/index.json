@@ -1,3 +1,27 @@
 {
- "entries": []
+ "entries": [
+  {
+   "id": "lockdown",
+   "title": "Lockdown",
+   "author": "Ivan & Claude",
+   "kind": "campaign",
+   "missions": 3,
+   "summary": "Something has broken out of a Xethan lab. Rescue the one technician who knows how to stop it, wipe the research, then kill it. Three missions, not yet playtested.",
+   "version": "0.2",
+   "boxes": [
+    "core"
+   ],
+   "focus": [
+    "Is the Subject too deadly at HQ Level I, or too easy to keep stunned?",
+    "In Clean Slate, does the power cut help the team or bury it?",
+    "Can the team finish the Subject in Containment once both codes are in? How many rounds did each mission take?"
+   ],
+   "bgg": "",
+   "feedback": 0,
+   "playtested": false,
+   "added": "2026-12-23",
+   "updated": "2026-12-23",
+   "pdf": true
+  }
+ ]
 }

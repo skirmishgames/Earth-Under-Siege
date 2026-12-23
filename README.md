@@ -6,6 +6,10 @@ A fan tool for Earth Under Siege (Dark Horizon Games), at https://eus.skirmishga
 - Missions: index of the official missions and Special Ops
 - Maker: build maps from the game's tiles and tokens, write missions and campaigns, print them or export them as a file. Enemies are picked from their cards
 - Fan Made: missions and campaigns by other players, with a form to send yours in
+- Home: box art and a tile for each section (`js/home.js`, art in `assets/home/`)
+- Operatives: a card for each Operative with its own page, plus the team building notes (`js/data/operatives.js`, art in `assets/operatives/`)
+- Icons: the icon legend (rows in `js/data/icons.js`, art in `assets/icons/`)
+- Resources: how-to videos and the BoardGameGeek page (the list is `LINKS` in `js/app.js`)
 - Guide: how to use the maker and how to design missions and campaigns
 
 Art and rules wording are used with permission from Dark Horizon Games. The Rajdhani typeface is by Indian Type Foundry (SIL Open Font License).
@@ -28,7 +32,8 @@ Submissions arrive by email as a `submission-title.eus.json` file.
 
 ```
 node tools/add-submission.js submission-title.eus.json --dry     # check it first
-node tools/add-submission.js submission-title.eus.json
+node tools/add-submission.js submission-title.eus.json           # publishes it and builds its PDF (needs Playwright)
+node tools/make-pdf.js title-slug                                # rebuild a PDF, for example after a version change
 node tools/add-submission.js --feedback title-slug              # one playtest report
 ```
 

@@ -2,7 +2,7 @@
 /*
   Publishes a fan submission to the Fan Made page.
 
-  node tools/add-submission.js <file.eus.json> [--summary "text"] [--credit "name"] [--playtested] [--id slug] [--dry]
+  node tools/add-submission.js <file.eus.json> [--summary "text"] [--credit "name"] [--playtested] [--id slug] [--no-pdf] [--dry]
   node tools/add-submission.js --feedback <id> [--version 1.1]   one playtest report; 3 makes it Playtested
   node tools/add-submission.js --remove <id>
   node tools/add-submission.js --list
@@ -25,12 +25,12 @@ const find=id=>index.entries.find(e=>e.id===id)||fail('No entry '+id);
 
 if(opt('--list')){index.entries.forEach(e=>console.log(`${e.id}  ${e.kind}  "${e.title}" by ${e.author}  v${e.version}  reports ${e.feedback}${e.playtested?'  [playtested]':''}`));process.exit(0);}
 if(opt('--feedback')){
-  const e=find(text('--feedback'));e.feedback=(e.feedback||0)+1;if(text('--version'))e.version=text('--version');
+  const e=find(text('--feedback'));e.feedback=(e.feedback||0)+1;if(text('--version')){e.version=text('--version');delete e.pdf;fs.rmSync(path.join(COM,e.id+'.pdf'),{force:true});}
   if(e.feedback>=3)e.playtested=true;e.updated=today();save();
   console.log(`${e.title}: ${e.feedback} report(s)${e.playtested?', playtested':''}.`);process.exit(0);
 }
 if(opt('--remove')){
-  const e=find(text('--remove'));index.entries=index.entries.filter(x=>x!==e);save();fs.rmSync(path.join(COM,e.id+'.eus.json'),{force:true});
+  const e=find(text('--remove'));index.entries=index.entries.filter(x=>x!==e);save();for(const x of ['.eus.json','.pdf'])fs.rmSync(path.join(COM,e.id+x),{force:true});
   console.log('Removed '+e.id+'.');process.exit(0);
 }
 
@@ -68,5 +68,9 @@ if(sub.notes)console.log('Notes: '+sub.notes);
 warnings.forEach(w=>console.log('Warning: '+w));
 if(opt('--dry')){console.log('Dry run, nothing written.');process.exit(0);}
 fs.writeFileSync(path.join(COM,id+'.eus.json'),JSON.stringify(EUS.Store.bundle(campaign,missions)));
+fs.rmSync(path.join(COM,id+'.pdf'),{force:true}); // never leave a PDF of an older version
 index.entries=[entry,...index.entries.filter(e=>e.id!==id)];save();
-console.log(`Published community/${id}.eus.json. Commit and push to put it live.`);
+console.log(`Published community/${id}.eus.json.`);
+if(!opt('--no-pdf'))require('./make-pdf.js')(id)
+  .then(()=>console.log(`Wrote community/${id}.pdf. Commit and push to put it live.`))
+  .catch(e=>console.log(`No PDF (${e.message.split('\n')[0]}). The page offers browser printing instead. To add one later: node tools/make-pdf.js ${id}`));

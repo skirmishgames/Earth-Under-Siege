@@ -54,6 +54,8 @@ label.f>*{margin-top:3px;font-size:1.05rem;color:var(--ink)}
 .tabs{display:flex;width:100%;gap:2px}
 .tabs a{flex:1 1 auto;text-align:center;padding:8px 1px 6px;text-decoration:none;color:var(--mute);font-weight:700;font-size:.9rem;white-space:nowrap;clip-path:polygon(7px 0,calc(100% - 7px) 0,100% 100%,0 100%)}
 .tabs a.on{color:var(--cyan-ink);background:var(--cyan)}
+/* Ten tabs do not fit on a narrow screen: two rows of five. */
+@media (max-width:919px){.tabs{flex-wrap:wrap}.tabs a{flex:1 0 18%}}
 main{max-width:860px;margin:0 auto;padding:12px 12px 90px}
 .card{padding:12px 16px;margin:10px 0}
 .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
@@ -149,7 +151,7 @@ nav.chips .chip{min-height:34px;font-size:.95rem}
 span.muted .tag{margin-left:4px}
 @media (min-width:760px){.sheet{left:auto;width:430px;top:0;max-height:none;border-top:0;border-left:2px solid var(--cyan)}.top{padding:8px 18px 0}.tabs{justify-content:center;gap:4px}.tabs a{flex:0 0 auto;padding:8px 18px 6px;font-size:1rem}main h1{font-size:2.1rem}}
 /* Wide screens: name on the left, menu in the centre, light switch on the right. */
-@media (min-width:1060px){.top{display:grid;grid-template-columns:1fr auto 1fr;column-gap:12px}.brand{grid-area:1/1;white-space:nowrap}.tabs{grid-area:1/2;align-self:end}.top .icon-btn{grid-area:1/3;justify-self:end}}
+@media (min-width:1180px){.tabs{gap:2px}.tabs a{padding:8px 11px 6px}.top{display:grid;grid-template-columns:auto 1fr auto;column-gap:12px}.brand{grid-area:1/1;white-space:nowrap}.tabs{grid-area:1/2;align-self:end}.top .icon-btn{grid-area:1/3;justify-self:end}}
 .print-only{display:none}
 @media print{
   :root,:root[data-theme=light]{--bg:#fff;--bg2:#fff;--panel:#fff;--panel2:#fff;--ink:#000;--mute:#444;--edge:#888;--cyan:#0b6f9e;--box:#eef1f5;--box-ink:#000;--link:#000}
@@ -161,9 +163,106 @@ span.muted .tag{margin-left:4px}
   main h1::before,main h1::after{box-shadow:none}
   .print-only{display:block}
   .book-mission{break-before:page}
+  main h2,main h3{break-after:avoid}
   .book-mission:first-child{break-before:auto}
   img.map{max-height:145mm;width:auto;max-width:100%;margin:6px auto;box-shadow:none;break-inside:avoid}
   .infobox,.faq{break-inside:avoid;-webkit-print-color-adjust:exact;print-color-adjust:exact}
   .card{clip-path:none;background:none;padding:0}
   .card::before{display:none}
+  details.rule.spoiler{clip-path:none;background:none}
+  details.rule.spoiler::before,details.rule.spoiler>summary{display:none}
+  details.rule.spoiler .body{padding:0}
 }
+
+/* Icon Legend. The art tile stays dark in both themes so white icons show. */
+.legend{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:8px}
+.legend .card.leg{display:flex;gap:12px;align-items:flex-start;margin:0;padding:10px 12px}
+.leg-art{flex:none;display:flex;flex-direction:column;gap:6px;background:#18213f;border-radius:6px;padding:8px}
+.leg-art img{display:block;width:56px;height:56px;object-fit:contain}
+.leg-text{min-width:0}
+.leg-text h3{margin:0 0 2px;font-size:1.08rem}
+.leg-text p{margin:0 0 4px}
+.leg-text a,.leg-text span{font-size:.85rem}
+
+/* Operatives */
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.opintro{text-align:center;margin:0;color:var(--mute)}
+.opbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center}
+.opgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+@media (min-width:360px){.opgrid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media (min-width:520px){.opgrid{grid-template-columns:repeat(5,minmax(0,1fr))}}
+/* Wide screens: the whole roster in two rows, one column per class. */
+@media (min-width:760px){.opgrid{grid-template-columns:repeat(7,minmax(0,1fr))}
+  .opgrid.all{grid-auto-flow:column;grid-template-rows:auto auto;grid-template-columns:none;grid-auto-columns:minmax(0,1fr)}}
+.opcard{display:flex;flex-direction:column;align-items:center;text-align:center;text-decoration:none;color:var(--ink);background:var(--panel);border:1px solid var(--edge);padding:3px 3px 6px;line-height:1.15;min-width:0}
+.opcard:hover,.opcard:focus-visible{border-color:var(--cyan);box-shadow:0 0 12px var(--cyan)}
+.opcard b{font-size:1rem;margin-top:4px}
+.opclass{font-size:.76rem;color:var(--mute)}
+.oplevel{font-size:.74rem;color:var(--mute);display:flex;flex-direction:column;align-items:center;gap:2px;margin-top:3px}
+/* The portraits are cut off at the frame of the guide, so they sit on its bottom edge. */
+.opface{display:block;width:100%;margin:0;background:radial-gradient(circle at 50% 35%,#3a4a7c,#141c38 75%)}
+.opface img{display:block;width:100%;height:auto}
+.opface.full{background:#3b3b3b}
+.opface.full img{height:auto;max-height:560px;object-fit:contain}
+.pips{display:inline-flex;gap:3px;vertical-align:middle}
+.pips i{width:12px;height:5px;background:var(--edge);opacity:.4}
+.pips i.on{background:var(--cyan);opacity:1}
+.pips i.half{background:linear-gradient(90deg,var(--cyan) 50%,var(--edge) 50%);opacity:1}
+.opstrip{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:3px;margin-top:4px}
+@media (min-width:600px){.opstrip{grid-template-columns:repeat(14,minmax(0,1fr))}}
+.opstrip a{display:block;background:#18213f;border:1px solid var(--edge);opacity:.62}
+.opstrip a:hover,.opstrip a:focus-visible{opacity:1}
+.opstrip a[aria-current]{opacity:1;border-color:var(--cyan);box-shadow:0 0 8px var(--cyan)}
+.opstrip img{display:block;width:100%;height:auto}
+.dossier{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:24px;align-items:start}
+.opfile dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px;margin:10px 0}
+.opfile dt{color:var(--mute)}
+.opfile dd{margin:0;font-weight:700}
+.opfile ul{margin:0;padding-left:1.1em}
+.opart{justify-content:center;margin:6px 0 0}
+.redact{display:inline-block;width:6.5em;height:.9em;background:#000;vertical-align:-.05em;border:1px solid var(--mute)}
+.opread blockquote{margin:0;border-left:3px solid var(--cyan);padding:2px 0 2px 14px;font-style:italic}
+.opread h2{margin-top:.9em}
+.opnav{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;margin:18px 0 0}
+.teamtext h2{margin-top:0}
+.sections a.chip{display:flex;align-items:center;justify-content:center;text-align:center}
+@media (max-width:619px){.dossier{grid-template-columns:minmax(0,1fr);gap:8px}
+  .opfile{display:grid;grid-template-columns:minmax(0,9fr) minmax(0,11fr);grid-template-rows:auto 1fr;gap:0 12px;align-items:start}
+  .opfile .opface{grid-column:1;grid-row:1}
+  .opfile dl{grid-column:2;grid-row:1 / span 2;margin:0;grid-template-columns:minmax(0,1fr);gap:0}
+  .opfile dd{margin-bottom:4px}
+  .opart{grid-column:1;grid-row:2;gap:3px}
+  .opart .chip{font-size:.8rem;padding:2px 6px}
+  .opface.full{grid-column:1}}
+.opbar a.chip{display:inline-flex;align-items:center;text-decoration:none}
+/* Phones: keep the whole roster within about a screen. */
+@media (max-width:519px){.opintro{display:none}
+  .opbar .chip{font-size:.88rem;padding:3px 9px}
+  .opcard .opface img{aspect-ratio:1;object-fit:cover;object-position:top}
+  .opcard b{font-size:.92rem}}
+/* "Operatives" is the widest tab: shrink so it fits a 320px phone. */
+@media (max-width:359px){.tabs a{font-size:.74rem;padding-left:0;padding-right:0;clip-path:none}}
+
+/* Home */
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:26px;align-items:center;margin:8px 0 22px}
+.hero picture{display:block}
+.hero img{display:block;width:100%;height:auto;border:1px solid var(--cyan);box-shadow:0 0 26px rgba(69,212,255,.35)}
+main .hero h1{display:block;text-align:left;font-size:2.35rem;margin:0 0 .4em}
+main .hero h1::before,main .hero h1::after{content:none}
+.hero p{font-size:1.15rem;margin:0 0 .8em}
+.herogo{display:flex;flex-wrap:wrap;gap:8px}
+.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.tile{display:flex;flex-direction:column;text-decoration:none;color:var(--ink);background:var(--panel);border:1px solid var(--edge);min-width:0}
+.tile:hover,.tile:focus-visible{border-color:var(--cyan);box-shadow:0 0 14px var(--cyan)}
+.tile img{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover}
+.tile b{font-size:1.25rem;padding:6px 10px 0;line-height:1.2}
+.tile span{font-size:.92rem;color:var(--mute);padding:0 10px 9px;line-height:1.25}
+@media (max-width:619px){.hero{grid-template-columns:minmax(0,1fr);gap:14px}
+  main .hero h1{font-size:1.8rem;text-align:center}
+  .hero p{text-align:center;font-size:1.05rem}
+  .herogo{justify-content:center}
+  .tiles{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .tile b{font-size:1.1rem;padding:5px 8px 0}
+  .tile span{font-size:.85rem;padding:0 8px 8px}
+  .tile:last-child{grid-column:1 / -1}
+  .tile:last-child img{aspect-ratio:16/8;object-position:center 12%}}

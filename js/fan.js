@@ -54,12 +54,12 @@ async function entry(el,id){
   ${e.boxes&&e.boxes.length?`<p class="muted">You need: ${esc(boxes(e.boxes))}</p>`:''}
   ${e.playtested?'':`<p class="muted">Playtest reports: ${e.feedback||0} of ${NEEDED}.</p>`}
   ${(e.focus||[]).length?`<h3>Playtesters, watch for</h3><ul>${e.focus.map(f=>`<li>${esc(f)}</li>`).join('')}</ul>`:''}
-  <div class="toolbar"><button class="primary" id="copy">Copy to my maker</button><button id="pr">Print or save PDF</button><button id="dl">Download file</button><a class="btn" id="fb" href="${mail('Earth Under Siege playtest: '+e.title,feedback)}">Send feedback</a><button id="link">Copy link</button></div>
-  <p class="muted">Debriefings and hidden sections stay closed until you open them.</p></div>
+  <div class="toolbar"><button class="primary" id="copy">Copy to my maker</button>${e.pdf?`<a class="btn" id="pdf" href="community/${encodeURIComponent(e.id)}.pdf?v=${encodeURIComponent(e.version+'-'+e.updated)}" download="${esc(EUS.slug(e.title))}.pdf">Download PDF</a>`:'<button id="pr">Print or save PDF</button>'}<button id="dl">Download file</button><a class="btn" id="fb" href="${mail('Earth Under Siege playtest: '+e.title,feedback)}">Send feedback</a><button id="link">Copy link</button></div>
+  <p class="muted">Debriefings and hidden sections stay closed until you open them.${e.pdf?' The PDF prints them in full.':''}</p></div>
   <div id="book"></div>`;
   const done=EUS.renderBook($('#book',el),campaign,missions,{spoilers:true});
   $('#copy',el).onclick=()=>{const r=S.importBundle(JSON.parse(JSON.stringify(data)));location.hash=r.campaign?'maker/c/'+r.campaign.id:'maker/m/'+r.missions[0].id;};
-  $('#pr',el).onclick=async()=>{await done;window.print();};
+  if($('#pr',el))$('#pr',el).onclick=async()=>{await done;window.print();};
   $('#dl',el).onclick=()=>EUS.download(EUS.slug(e.title)+'.eus.json',JSON.stringify(data,null,1));
   $('#link',el).onclick=ev=>{const url=location.href.split('#')[0]+'#fan/'+e.id;const b=ev.currentTarget;
     (navigator.clipboard?navigator.clipboard.writeText(url):Promise.reject()).then(()=>{b.textContent='Link copied';}).catch(()=>prompt('Copy this link',url));};

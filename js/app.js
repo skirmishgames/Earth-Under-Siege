@@ -1,6 +1,14 @@
 (function(){
 const view=EUS.$('#view');
 let cleanup=null;
+// [title, address, what it is]
+const LINKS=[
+  ['How To Setup Assault Mode','https://www.youtube.com/watch?v=F9eOS8yT_gQ','Video on YouTube'],
+  ['Learn While Playing','https://www.youtube.com/watch?v=Nsc9GzRLkZo','Video on YouTube'],
+  ['BoardGameGeek Page','https://boardgamegeek.com/boardgame/337973/earth-under-siege-flashpoint','Earth Under Siege: Flashpoint on BGG'],
+];
+const RESOURCES=`<h1>Resources</h1>
+<div class="list">${LINKS.map(([title,url,what])=>`<a class="item" href="${url}" target="_blank" rel="noopener"><span><b>${title}</b><span class="muted">${what}</span></span></a>`).join('')}</div>`;
 const ABOUT=`
 <div class="card about">
 <h1>About</h1>
@@ -16,17 +24,20 @@ const ABOUT=`
 </div>`;
 function route(){
   if(cleanup){cleanup();cleanup=null;}
-  const parts=(location.hash.slice(1)||'rules').split('/').map(decodeURIComponent);
-  const tab=['rules','missions','maker','fan','guide','about'].includes(parts[0])?parts[0]:'rules';
+  const parts=(location.hash.slice(1)||'home').split('/').map(decodeURIComponent);
+  const tab=['home','rules','icons','operatives','missions','maker','fan','guide','resources','about'].includes(parts[0])?parts[0]:'home';
   document.querySelectorAll('.tabs a').forEach(a=>a.classList.toggle('on',a.dataset.tab===tab));
   view.innerHTML='';
   const el=document.createElement('div');view.appendChild(el);
-  if(tab==='rules')cleanup=EUS.RulesView(el,parts[1]);
+  if(tab==='home')EUS.HomeView(el);
+  else if(tab==='rules')cleanup=EUS.RulesView(el,parts[1]);
+  else if(tab==='icons')cleanup=EUS.IconsView(el);
+  else if(tab==='operatives')cleanup=EUS.OperativesView(el,parts.slice(1));
   else if(tab==='missions')cleanup=EUS.MissionsView(el,parts.slice(1));
   else if(tab==='maker')cleanup=EUS.MakerView(el,parts.slice(1));
   else if(tab==='fan')cleanup=EUS.FanView(el,parts.slice(1));
   else if(tab==='guide')cleanup=EUS.GuideView(el,parts[1]);
-  else el.innerHTML=ABOUT;
+  else el.innerHTML=tab==='resources'?RESOURCES:ABOUT;
   if(!((tab==='rules'||tab==='guide')&&parts[1]))window.scrollTo(0,0);
 }
 EUS.$('#theme').addEventListener('click',()=>{
