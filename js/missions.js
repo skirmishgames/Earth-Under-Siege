@@ -37,7 +37,7 @@ function detail(el,m){
   ${maps}
   ${m.tiles&&m.tiles.length?`<p class="muted">Tiles: ${EUS.esc(m.tiles.join(', '))}</p>`:''}
   ${info?`<div class="infobox">${info}</div>`:''}
-  ${EUS.Enemies.strip(m.display,m.boss)}
+  ${EUS.Enemies.strip(m.display,m.boss,m.book)}
   ${(m.specialRules||[]).length?'<h2>Special rules</h2>'+m.specialRules.map(r=>`<div><b>${EUS.esc(r.name)}:</b> ${EUS.md(r.text).replace(/^<p>/,'').replace('</p>','')}</div>`).join(''):''}
   ${(m.errata||[]).length?'<div class="warn"><b>Errata and FAQ</b>'+EUS.md(m.errata.map(e=>typeof e==='string'?e:[e.q,e.a].filter(Boolean).join(' ')))+'</div>':''}
   ${hidden||after?'<h2>Spoilers</h2>':''}${hidden}${reveal('Debriefing and results',after)}`;

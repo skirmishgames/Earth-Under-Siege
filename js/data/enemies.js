@@ -10,5 +10,5 @@ EUS.ENEMY_CARDS=[
  [7,'gate-shaper','Gate Shaper','core'],[7,'hunter-killer','Hunter Killer','core'],[7,'thought-reaper','Thought Reaper','worldkiller'],
 ].map(([init,id,name,box])=>({init,id,name,box}));
 EUS.DASHBOARDS=[['kaazag','Kaazag','core'],['gravity-maw','Gravity Maw','core'],['world-killer','World Killer','worldkiller'],['the-seer','The Seer','worldkiller']].map(([id,name,box])=>({id,name,box}));
-// Bosses with no dashboard art here.
-EUS.OTHER_BOSSES=['The Crippler','The Shadow Hunter','Fist of Kaazag','Thought Eater','The Void','Red Death','Ultimate Horror','The Harbinger','The Juggernaut','The Flayer'];
+// Nemesis mini-Overlords have a second side, marked with its level, in <id>-lv.webp.
+EUS.DASHBOARDS.push(...[['fist-of-kaazag','Fist of Kaazag','I'],['the-void','The Void','I'],['shadow-hunter','The Shadow Hunter','I'],['red-death','The Red Death','II'],['ultimate-horror','The Ultimate Horror','II'],['harbinger','The Harbinger','II'],['thought-eater','The Thought Eater','III'],['crippler','The Crippler','III'],['juggernaut','The Juggernaut','III'],['flayer','The Flayer','III']].map(([id,name,level])=>({id,name,box:'nemesis',level})));

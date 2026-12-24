@@ -72,6 +72,7 @@ function boxesFor(missions){
     EUS.Map.sets(m.map).forEach(s=>need.add(s));
     if(m.map.items.some(i=>i.t==='truck'||i.t==='tower'))need.add('worldkiller');
     if(EUS.Map.check(m.map).some(w=>/Nemesis pieces/.test(w)))need.add('nemesis');
+    for(const l of m.display||[]){const p=EUS.Enemies.parse(l),c=p.card||p.board;if(c)need.add(c.box);}
   }
   return [...need];
 }

@@ -44,4 +44,4 @@ Commit and push to put it live. `--list` shows the entries and `--remove <id>` t
 - `js/data/` game data: tiles, tokens, rules, official missions
 - `community/` published fan work: `index.json` plus one `.eus.json` file per entry
 - `assets/` tile and token art, official setup maps, font
-- `assets/enemies/` enemy cards (both sides) and Overlord dashboards, listed in `js/data/enemies.js`
+- `assets/enemies/` enemy cards (both sides) and Overlord dashboards (Nemesis ones have a second `-lv` side), listed in `js/data/enemies.js`
