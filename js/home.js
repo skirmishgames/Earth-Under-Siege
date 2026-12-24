@@ -5,12 +5,12 @@ const TILES=[
   ['rules','Rules','Every rule and FAQ answer, searchable','rules'],
   ['icons','Icons','What each symbol and token means','icons'],
   ['operatives','Operatives','Who they are and how they play','operatives'],
+  ['enemies','Enemies','Every card and dashboard, both sides','enemies'],
   ['missions','Missions','The official missions and their maps','missions'],
   ['maker','Maker','Lay out tiles and write your own','maker'],
-  ['fan','Fan Made','Missions and campaigns from players','fan'],
   ['guide','Guide','How to design a mission or campaign','guide'],
+  ['fan','Fan Made','Missions and campaigns from players','fan'],
   ['resources','Resources','Videos and the BoardGameGeek page','resources'],
-  ['about','About','Credits, permissions and contact','about'],
 ];
 EUS.HomeView=function(el){
   el.innerHTML=`<section class="hero">

@@ -7,6 +7,7 @@ A fan tool for Earth Under Siege (Dark Horizon Games), at https://eus.skirmishga
 - Maker: build maps from the game's tiles and tokens, write missions and campaigns, print them or export them as a file. Enemies are picked from their cards
 - Fan Made: missions and campaigns by other players, with a form to send yours in
 - Home: box art and a tile for each section (`js/home.js`, art in `assets/home/`)
+- Enemies: every enemy card and dashboard, with the official missions that use each one (`js/enemyview.js`)
 - Operatives: a card for each Operative with its own page, plus the team building notes (`js/data/operatives.js`, art in `assets/operatives/`)
 - Icons: the icon legend (rows in `js/data/icons.js`, art in `assets/icons/`)
 - Resources: how-to videos and the BoardGameGeek page (the list is `LINKS` in `js/app.js`)

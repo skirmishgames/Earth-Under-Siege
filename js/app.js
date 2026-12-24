@@ -25,7 +25,7 @@ const ABOUT=`
 function route(){
   if(cleanup){cleanup();cleanup=null;}
   const parts=(location.hash.slice(1)||'home').split('/').map(decodeURIComponent);
-  const tab=['home','rules','icons','operatives','missions','maker','fan','guide','resources','about'].includes(parts[0])?parts[0]:'home';
+  const tab=['home','rules','icons','operatives','enemies','missions','maker','guide','fan','resources','about'].includes(parts[0])?parts[0]:'home';
   document.querySelectorAll('.tabs a').forEach(a=>a.classList.toggle('on',a.dataset.tab===tab));
   view.innerHTML='';
   const el=document.createElement('div');view.appendChild(el);
@@ -33,6 +33,7 @@ function route(){
   else if(tab==='rules')cleanup=EUS.RulesView(el,parts[1]);
   else if(tab==='icons')cleanup=EUS.IconsView(el);
   else if(tab==='operatives')cleanup=EUS.OperativesView(el,parts.slice(1));
+  else if(tab==='enemies')cleanup=EUS.EnemiesView(el,parts.slice(1));
   else if(tab==='missions')cleanup=EUS.MissionsView(el,parts.slice(1));
   else if(tab==='maker')cleanup=EUS.MakerView(el,parts.slice(1));
   else if(tab==='fan')cleanup=EUS.FanView(el,parts.slice(1));

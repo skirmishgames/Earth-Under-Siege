@@ -18,6 +18,7 @@ const BASE=process.env.BASE||'http://localhost:8123/';
   for(const url of marks)assert.ok((await page.request.get(url)).ok(),'icon loads: '+url);
   const tiles=await page.locator('.tile').count();
   assert.strictEqual(tiles,9,'home shows a tile for every section');
+  assert.strictEqual(await page.locator('.foot a[href="#about"]').count(),1,'About is linked in the footer');
   assert.strictEqual(await page.locator('.tabs a.on').textContent(),'Home');
   await page.evaluate(()=>Promise.all([...document.querySelectorAll('#view img')].map(i=>i.decode())));
   await noOverflow('home');await shot('home');
@@ -207,6 +208,28 @@ const BASE=process.env.BASE||'http://localhost:8123/';
   assert.strictEqual(await page.locator('.ecards [data-board]').count(),0,'core Spec Op 22 has no dashboard');
   const bossless=await page.evaluate(()=>EUS.OFFICIAL.missions.filter(m=>m.book==='NM'&&!/data-board/.test(EUS.Enemies.strip(m.display,m.boss,m.book))).map(m=>m.id));
   assert.deepStrictEqual(bossless,[],'every Nemesis mission has its dashboard');
+
+  // Enemies: the grid, the box filter and a page each.
+  await page.goto(BASE+'#enemies');
+  assert.strictEqual(await page.locator('a.ecard').count(),35);
+  await noOverflow('enemies');await shot('enemies');
+  await page.click('[data-box=nemesis]');
+  assert.strictEqual(await page.locator('a.ecard').count(),10);
+  await page.click('[data-box=all]');
+  const links=await page.locator('a.ecard').evaluateAll(a=>a.map(x=>x.getAttribute('href')));
+  for(const h of links){
+    await page.goto(BASE+h);
+    await page.waitForFunction(()=>document.querySelector('.esides img')&&[...document.querySelectorAll('.esides img')].every(i=>i.complete&&i.naturalWidth>0));
+  }
+  await page.goto(BASE+'#enemies/reaver');
+  assert.strictEqual(await page.locator('.esides figure').count(),2);
+  assert.ok(await page.locator('#view .list a.item').count()>3,'missions listed for Reaver');
+  await noOverflow('enemy page');await shot('enemy-page');
+  await page.keyboard.press('ArrowRight');
+  await page.waitForFunction(()=>location.hash==='#enemies/berserker');
+  await page.goto(BASE+'#enemies/the-void');
+  assert.deepStrictEqual(await page.locator('#view .list a.item').evaluateAll(a=>a.map(x=>x.getAttribute('href'))),['#missions/nm-so22']);
+  await noOverflow('boss page');await shot('boss-page');
 
   // Guide.
   await page.goto(BASE+'#guide');

@@ -17,17 +17,21 @@ function thumb(p){
   if(p.board)return `<button type="button" class="ecard wide" data-board="${p.board.id}" ${p.lv?'data-lv':''} aria-label="Show ${esc(p.board.name)} dashboard"><img src="${src(p.board.id,false,true,p.lv)}" alt=""><span>${esc(p.board.name)}${p.lv?` (Level ${p.board.level})`:''}</span></button>`;
   return '';
 }
-// Cards for a mission page. `boss` is the official mission's Overlord, if it has one.
-// Nemesis dashboards belong to the Nemesis book's missions; the other books play those
-// bosses with an enemy card. Those missions use the Level side.
-function strip(display,boss,book){
-  const lines=(display||[]).slice();
-  if(boss&&!lines.some(l=>key(parse(l).name)===key(boss))){
+// A mission's Display, plus its Overlord if it has one. Nemesis dashboards belong to the
+// Nemesis book's missions; the other books play those bosses with an enemy card. Those
+// missions use the Level side.
+function lines(display,boss,book){
+  const out=(display||[]).slice();
+  if(boss&&!out.some(l=>key(parse(l).name)===key(boss))){
     const b=boards.get(key(boss));
-    if(!b||!b.level)lines.push(boss);
-    else if(book==='NM')lines.push(`${boss} (Level ${b.level})`);
+    if(!b||!b.level)out.push(boss);
+    else if(book==='NM')out.push(`${boss} (Level ${b.level})`);
   }
-  const html=lines.map(l=>thumb(parse(l))).join('');
+  return out;
+}
+// Cards for a mission page.
+function strip(display,boss,book){
+  const html=lines(display,boss,book).map(l=>thumb(parse(l))).join('');
   return html?`<h2 class="no-print">Enemy cards</h2><p class="muted no-print">Tap a card to read it.</p><div class="ecards no-print">${html}</div>`:'';
 }
 
@@ -97,5 +101,5 @@ function picker(el,list,save){
   });
   draw();
 }
-EUS.Enemies={parse,strip,picker};
+EUS.Enemies={parse,lines,strip,picker,src};
 })();

@@ -266,3 +266,17 @@ main .hero h1::before,main .hero h1::after{content:none}
   .tile span{font-size:.85rem;padding:0 8px 8px}
   .tile:last-child{grid-column:1 / -1}
   .tile:last-child img{aspect-ratio:16/8;object-position:center 12%}}
+
+/* enemies */
+a.ecard{display:flex;flex-direction:column;gap:4px;padding:4px;background:var(--edge);border-radius:8px;font-size:.85rem;font-weight:700;line-height:1.15;text-align:center;text-decoration:none;color:var(--ink);min-width:0}
+a.ecard:hover,a.ecard:focus-visible{box-shadow:0 0 0 2px var(--cyan)}
+a.ecard img{display:block;width:100%;height:auto;border-radius:6px}
+a.ecard.wide{grid-column:span 2}
+.emeta{text-align:center}
+.esides{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.esides.boards{grid-template-columns:minmax(0,1fr)}
+.esides figure{margin:0;text-align:center;min-width:0}
+.esides button.ecard{width:100%}
+.esides img{display:block;height:auto}
+.foot{margin-top:-64px;padding:0 12px 26px;text-align:center}
+.foot a{display:inline-block;padding:6px 14px;font-weight:700}
