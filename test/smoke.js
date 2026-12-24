@@ -18,7 +18,7 @@ const BASE=process.env.BASE||'http://localhost:8123/';
   for(const url of marks)assert.ok((await page.request.get(url)).ok(),'icon loads: '+url);
   const tiles=await page.locator('.tile').count();
   assert.strictEqual(tiles,9,'home shows a tile for every section');
-  assert.strictEqual(await page.locator('.foot a[href="#about"]').count(),1,'About is linked in the footer');
+  assert.strictEqual(await page.locator('.tabs a[data-tab=about]').count(),1,'About is in the menu');
   assert.strictEqual(await page.locator('.tabs a.on').textContent(),'Home');
   await page.evaluate(()=>Promise.all([...document.querySelectorAll('#view img')].map(i=>i.decode())));
   await noOverflow('home');await shot('home');

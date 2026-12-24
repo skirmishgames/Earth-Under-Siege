@@ -54,8 +54,6 @@ label.f>*{margin-top:3px;font-size:1.05rem;color:var(--ink)}
 .tabs{display:flex;width:100%;gap:2px}
 .tabs a{flex:1 1 auto;text-align:center;padding:8px 1px 6px;text-decoration:none;color:var(--mute);font-weight:700;font-size:.9rem;white-space:nowrap;clip-path:polygon(7px 0,calc(100% - 7px) 0,100% 100%,0 100%)}
 .tabs a.on{color:var(--cyan-ink);background:var(--cyan)}
-/* Ten tabs do not fit on a narrow screen: two rows of five. */
-@media (max-width:919px){.tabs{flex-wrap:wrap}.tabs a{flex:1 0 18%}}
 main{max-width:860px;margin:0 auto;padding:12px 12px 90px}
 .card{padding:12px 16px;margin:10px 0}
 .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
@@ -149,7 +147,9 @@ code{font:600 .95em ui-monospace,Menlo,Consolas,monospace;background:var(--panel
 .btn[aria-disabled=true]{opacity:.45;cursor:default}
 nav.chips .chip{min-height:34px;font-size:.95rem}
 span.muted .tag{margin-left:4px}
-@media (min-width:760px){.sheet{left:auto;width:430px;top:0;max-height:none;border-top:0;border-left:2px solid var(--cyan)}.top{padding:8px 18px 0}.tabs{justify-content:center;gap:4px}.tabs a{flex:0 0 auto;padding:8px 18px 6px;font-size:1rem}main h1{font-size:2.1rem}}
+@media (min-width:760px){.sheet{left:auto;width:430px;top:0;max-height:none;border-top:0;border-left:2px solid var(--cyan)}.top{padding:8px 18px 0}.tabs{justify-content:center;gap:4px}.tabs a{flex:0 0 auto;padding:8px 12px 6px;font-size:1rem}main h1{font-size:2.1rem}}
+/* Eleven tabs do not fit on a narrow screen: a row of six and a row of five. */
+@media (max-width:859px){.tabs{flex-wrap:wrap}.tabs a{flex:1 0 15.5%}}
 /* Wide screens: name on the left, menu in the centre, light switch on the right. */
 @media (min-width:1180px){.tabs{gap:2px}.tabs a{padding:8px 11px 6px}.top{display:grid;grid-template-columns:auto 1fr auto;column-gap:12px}.brand{grid-area:1/1;white-space:nowrap}.tabs{grid-area:1/2;align-self:end}.top .icon-btn{grid-area:1/3;justify-self:end}}
 .print-only{display:none}
@@ -241,7 +241,7 @@ span.muted .tag{margin-left:4px}
   .opcard .opface img{aspect-ratio:1;object-fit:cover;object-position:top}
   .opcard b{font-size:.92rem}}
 /* "Operatives" is the widest tab: shrink so it fits a 320px phone. */
-@media (max-width:359px){.tabs a{font-size:.74rem;padding-left:0;padding-right:0;clip-path:none}}
+@media (max-width:399px){.tabs a{font-size:.74rem;padding-left:0;padding-right:0;clip-path:none}}
 
 /* Home */
 .hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:26px;align-items:center;margin:8px 0 22px}
@@ -278,5 +278,3 @@ a.ecard.wide{grid-column:span 2}
 .esides figure{margin:0;text-align:center;min-width:0}
 .esides button.ecard{width:100%}
 .esides img{display:block;height:auto}
-.foot{margin-top:-64px;padding:0 12px 26px;text-align:center}
-.foot a{display:inline-block;padding:6px 14px;font-weight:700}
