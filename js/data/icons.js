@@ -84,7 +84,7 @@ EUS.ICON_GROUPS=[
   ['barricade','Barricade','Enemies in the zone have cover. Operatives get nothing from it. Removed once no Enemy is there.','CR p. 41','barricade-tokens'],
   ['turret','Defense turret','Perception 5, Defense 5, Health 3. Attacks with 7 at range 0-4 for 3 damage, Noise 3.','CR p. 44','defense-turrets'],
   ['barrel','Explosive barrel','Each mission sets out how it is carried and when it explodes. Read the mission rules.','Mission rules',null],
-  ['capsule','Data capsule','A mission objective. The mission says what to do with it.','Mission rules',null],
+  ['capsule','Devastator token','The Devastator bomb. A mission may also use it to stand for another carried object.','Mission rules',null],
   ['armory-allied','Allied Armory','Search it for Allied Gear. It starts on its 2 side, flips to 1, then is discarded.','CR p. 28','search'],
   ['armory-xethan','Xethan Armory','Search it for Xethan Gear, which you must discover before use.','CR p. 28','search'],
   ['soldier','Soldier','An ally that attacks the nearest Enemy at the end of the Operative Phase. It never moves by itself.','CR p. 44','soldiers'],

@@ -18,7 +18,7 @@ EUS.TOKENS=[{"id":"insertion","name":"Insertion Point","group":"points","w":0.66
 {"id":"objective-alert","name":"Objective !","group":"objectives","w":0.248,"h":0.248,"img":"assets/tokens/objective-alert.webp"},
 {"id":"investigate","name":"Investigate token","group":"objectives","w":0.248,"h":0.248,"img":"assets/tokens/investigate.webp"},
 {"id":"data","name":"Data terminal","group":"objectives","w":0.337,"h":0.335,"img":"assets/tokens/data.webp"},
-{"id":"capsule","name":"Data capsule","group":"objectives","w":0.337,"h":0.337,"img":"assets/tokens/capsule.webp"},
+{"id":"capsule","name":"Devastator token","group":"objectives","w":0.337,"h":0.337,"img":"assets/tokens/capsule.webp"},
 {"id":"electrical","name":"Electrical box","group":"objectives","w":0.335,"h":0.337,"img":"assets/tokens/electrical.webp"},
 {"id":"door","name":"Door","group":"terrain","w":0.337,"h":0.337,"img":"assets/tokens/door.webp"},
 {"id":"security-door","name":"Security door","group":"terrain","w":0.337,"h":0.337,"img":"assets/tokens/security-door.webp"},

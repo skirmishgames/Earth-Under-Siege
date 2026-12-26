@@ -77,7 +77,7 @@ const POOLS=[
  ['objective tokens',['objective-unknown','objective-x','objective-alert'],5],['Investigate tokens',['investigate'],20],
  ['doors',['door'],18],['security doors',['security-door'],4],['access point tokens',['access-open','access-closed'],4],
  ['security cameras',['camera','camera-off'],4,4],['data terminals',['data'],4,4],['explosive barrels',['explosive'],4,4],
- ['security scanners',['scanner'],2],['defense turrets',['turret'],4],['electrical boxes',['electrical'],1],['data capsules',['capsule'],1],
+ ['security scanners',['scanner'],2],['defense turrets',['turret'],4],['electrical boxes',['electrical'],1],['Devastator tokens',['capsule'],1],
  ['barricades',['barricade'],22],['Overwatch tokens',['overwatch'],15],['portal tokens',['portal'],8],
  ['Technician tokens',['technician'],4],['Soldier tokens',['soldier'],4,4],
  ['Insertion Points',['insertion'],5],['Extraction Points',['extraction'],2],
