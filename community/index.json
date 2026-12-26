@@ -7,7 +7,7 @@
    "kind": "campaign",
    "missions": 3,
    "summary": "Something has broken out of a Xethan lab. Rescue the one technician who knows how to stop it, wipe the research, then kill it. Three missions, not yet playtested.",
-   "version": "0.3",
+   "version": "0.4",
    "boxes": [
     "core"
    ],
