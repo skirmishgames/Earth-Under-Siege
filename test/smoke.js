@@ -291,6 +291,7 @@ const BASE=process.env.BASE||'http://localhost:8123/';
 
   await page.goto(BASE+'#resources');
   assert.strictEqual(await page.locator('.list a.item[href*="youtube.com/watch"]').count(),2,'resource links');
+  assert.strictEqual(await page.locator('.list a.item[href="https://stygianvoidkampff.github.io/AEGISCOM/"]').count(),1,'campaign tracker link');
   await noOverflow('resources');await shot('resources');
   await page.goto(BASE+'#about');await shot('about');
   await page.click('#theme');await page.goto(BASE+'#rules');await shot('light');

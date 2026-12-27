@@ -3,6 +3,7 @@ const view=EUS.$('#view');
 let cleanup=null;
 // [title, address, what it is]
 const LINKS=[
+  ['AEGISCOM Campaign Tracker','https://stygianvoidkampff.github.io/AEGISCOM/','Fan tool by StygianVoidKampff. Tracks your base upgrades and damage, Operatives, missions and Special Ops. Saves in your browser, with export for backup.'],
   ['How To Setup Assault Mode','https://www.youtube.com/watch?v=F9eOS8yT_gQ','Video on YouTube'],
   ['Learn While Playing','https://www.youtube.com/watch?v=Nsc9GzRLkZo','Video on YouTube'],
   ['BoardGameGeek Page','https://boardgamegeek.com/boardgame/337973/earth-under-siege-flashpoint','Earth Under Siege: Flashpoint on BGG'],

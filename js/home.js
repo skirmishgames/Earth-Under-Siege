@@ -10,7 +10,7 @@ const TILES=[
   ['maker','Maker','Lay out tiles and write your own','maker'],
   ['guide','Guide','How to design a mission or campaign','guide'],
   ['fan','Fan Made','Missions and campaigns from players','fan'],
-  ['resources','Resources','Videos and the BoardGameGeek page','resources'],
+  ['resources','Resources','Campaign tracker, videos and BGG','resources'],
 ];
 EUS.HomeView=function(el){
   el.innerHTML=`<section class="hero">

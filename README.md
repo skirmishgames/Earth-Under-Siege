@@ -10,7 +10,7 @@ A fan tool for Earth Under Siege (Dark Horizon Games), at https://eus.skirmishga
 - Enemies: every enemy card and dashboard, with the official missions that use each one (`js/enemyview.js`)
 - Operatives: a card for each Operative with its own page, plus the team building notes (`js/data/operatives.js`, art in `assets/operatives/`)
 - Icons: the icon legend (rows in `js/data/icons.js`, art in `assets/icons/`)
-- Resources: how-to videos and the BoardGameGeek page (the list is `LINKS` in `js/app.js`)
+- Resources: the AEGISCOM campaign tracker, how-to videos and the BoardGameGeek page (the list is `LINKS` in `js/app.js`)
 - Guide: how to use the maker and how to design missions and campaigns
 
 Art and rules wording are used with permission from Dark Horizon Games. The Rajdhani typeface is by Indian Type Foundry (SIL Open Font License).
