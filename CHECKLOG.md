@@ -13,6 +13,15 @@ Things to verify against the physical game. Report corrections to skirmishgames.
 - Core Spec Op rewards shown only as icons in the book (Bag Upgrades, action tokens) are written out in words.
 - Spec Op 6 prints "(f the HQ level is III+" and marks no objective as mandatory. Both are kept as printed.
 
+## Learn to Play
+
+- Die faces: the rulebook does not list them. The site uses white 0, 0, 1, 1, 1, 2 and red 1, 1, 1, 2, 2, 3, as posted by a player on BoardGameGeek (thread 3111421). Check them against the real dice. They are in `FACES` in `js/learnsim.js`.
+- The black Focus die is described but not rolled, because its faces are not in the books either.
+- Billy's skills, his rifle and Make it Count were read from the pictures on rulebook pages 6 and 13. His two starting Focus tokens (Attack and Stealth) are a guess for training.
+- The training mission leaves out Threat cards, Spawn Events, Valor tokens, gear, Injury tokens and the Overwatch effect on Escalation space 7. Its Elite Patrols always spawn a Headhunter.
+- If a unit was spawned but unaware when the alarm goes off, the engine flips its Basic Blip to a Patrol first and then sends it to the Deploy Pool. The rulebook does not spell out that order.
+- No campaign spoilers in Learn: no Overlords, no expansion art, no mission text and no links to the Missions or Enemies pages. The smoke test checks this.
+
 ## Maker
 
 - Token supply limits come from the component manifest. Two-sided tokens share one count.

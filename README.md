@@ -2,6 +2,7 @@
 
 A fan tool for Earth Under Siege (Dark Horizon Games), at https://eus.skirmishgames.app
 
+- Learn: nine short interactive lessons and a playable training mission (lessons in `js/learn.js`, board, dice and Enemy rules in `js/learnsim.js`, art in `assets/learn/`)
 - Rules: searchable, listed by section or A to Z, with the FAQ and errata beside each entry
 - Missions: index of the official missions and Special Ops
 - Maker: build maps from the game's tiles and tokens, write missions and campaigns, print them or export them as a file. Enemies are picked from their cards

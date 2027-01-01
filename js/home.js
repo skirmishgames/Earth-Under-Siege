@@ -2,6 +2,7 @@
 (function(){
 // [address, title, what you find there, art]
 const TILES=[
+  ['learn','Learn To Play','Ten short lessons, one on a real map','learn'],
   ['rules','Rules','Every rule and FAQ answer, searchable','rules'],
   ['icons','Icons','What each symbol and token means','icons'],
   ['operatives','Operatives','Who they are and how they play','operatives'],
@@ -19,7 +20,7 @@ EUS.HomeView=function(el){
     <div>
       <h1>Earth Under Siege Workshop</h1>
       <p>The Xethan are here. Check a rule at the table, pick your Operative, or build a campaign of your own for the cooperative board game.</p>
-      <p class="herogo"><a class="btn primary" href="#rules">Look Up A Rule</a><a class="btn" href="#operatives">Meet The Operatives</a></p>
+      <p class="herogo"><a class="btn primary" href="#learn">Learn To Play</a><a class="btn" href="#rules">Look Up A Rule</a><a class="btn" href="#operatives">Meet The Operatives</a></p>
     </div>
   </section>
   <nav class="tiles" aria-label="Sections">${TILES.map(([to,title,what,art])=>`<a class="tile" href="#${to}">
